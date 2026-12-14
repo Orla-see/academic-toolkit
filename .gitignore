@@ -1,0 +1,4 @@
+# 交付物与素材不进仓库
+*.html.tmp
+/tmp/
+.DS_Store

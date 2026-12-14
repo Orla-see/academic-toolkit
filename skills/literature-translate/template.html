@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>⟦论文标题中文⟧（中文版）</title>
+<style>
+:root{--ink:#1f2a2e;--muted:#5f7076;--accent:#0f6b63;--soft:#eaf3ef;--line:#d8e0da;--code:#eef3f0;--warn-bg:#fdf6ec;--warn-bd:#e5b96b}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6f2;color:var(--ink);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.95}
+/* ---- 固定侧边目录：窄屏折叠为顶部 sticky 横条 ---- */
+#tocbar{position:fixed;top:0;left:0;bottom:0;width:248px;padding:22px 18px;background:#f2f1ec;border-right:1px solid var(--line);overflow-y:auto;z-index:60;scrollbar-width:thin}
+#tocbar .brand{font-weight:800;letter-spacing:.12em;color:var(--accent);font-size:21px;line-height:1.2}
+#tocbar .brand small{display:block;font-size:10.5px;letter-spacing:.1em;color:var(--muted);margin-top:6px;font-weight:400}
+#tocbar nav{display:grid;gap:1px;margin-top:20px}
+#tocbar nav a{padding:5px 10px;border-radius:6px;color:var(--ink);font-size:13.5px;line-height:1.5}
+#tocbar nav a:hover{background:var(--soft);text-decoration:none}
+#tocbar nav a.sub{font-size:12.5px;color:var(--muted);padding-left:22px}
+#tocbar nav a.cur{background:var(--soft);color:var(--accent);font-weight:700}
+#tocbar .tf{font-size:11px;color:var(--muted);margin-top:22px;border-top:1px solid var(--line);padding-top:12px;line-height:1.7}
+.page{max-width:950px;margin:0 auto 0 264px;padding:44px 34px 90px;background:#fffefb;min-height:100vh;box-shadow:0 0 24px #0000000a}
+@media(max-width:1020px){
+#tocbar{position:sticky;bottom:auto;width:auto;height:auto;padding:9px 14px;background:#fffefb;border-right:0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+#tocbar .brand{font-size:15px}#tocbar .brand small{display:none}
+#tocbar nav{display:flex;flex-wrap:nowrap;overflow-x:auto;margin-top:0;scrollbar-width:none}
+#tocbar nav a{white-space:nowrap;padding:3px 8px;font-size:12.5px}#tocbar nav a.sub{display:none}#tocbar .tf{display:none}
+.page{margin:0;max-width:none;padding:26px 16px 70px}}
+header.hero{border-bottom:3px solid var(--accent);padding-bottom:22px;margin-bottom:28px}
+.hero .kicker{color:var(--accent);font-weight:700;letter-spacing:.16em;font-size:13px}
+h1{font-size:30px;line-height:1.45;margin:10px 0 12px;font-family:Georgia,"PingFang SC",serif}
+.hero .meta{color:var(--muted);font-size:14px}
+h2{font-size:23px;border-bottom:2px solid var(--accent);padding-bottom:10px;margin:52px 0 22px}
+h3{font-size:19px;margin:34px 0 14px}
+h4{font-size:16.5px;margin:24px 0 10px}
+p{margin:12px 0;overflow-wrap:anywhere}
+a{color:var(--accent)}strong{font-weight:700}
+blockquote{margin:22px 0;padding:12px 18px;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 6px 6px 0}
+blockquote p{margin:6px 0;color:#33534b}
+.note{background:var(--warn-bg);border:1.5px dashed var(--warn-bd);border-radius:10px;padding:12px 16px;margin:20px 0;font-size:14.5px;color:#6b4c12}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:20px 0;line-height:1.6}
+th{background:#e3ede7;color:#23574d;font-weight:650;text-align:left}
+th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top}
+tr:nth-child(even) td{background:#f6f8f3}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+caption{caption-side:top;text-align:left;font-size:13.5px;color:var(--muted);padding-bottom:8px}
+code{font:.88em Consolas,monospace;background:var(--code);padding:2px 5px;border-radius:4px}
+.formula{background:#f2f6f3;border:1px solid var(--line);border-radius:8px;padding:14px 20px;margin:18px 0;font-family:Georgia,"Times New Roman",serif;font-size:17px;text-align:center;overflow-x:auto}
+.formula .no{float:right;color:var(--muted);font-size:14px}
+figure{margin:24px 0}
+figure img,figure svg{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff;display:block;margin:0 auto}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
+ul,ol{padding-left:26px}li{margin:6px 0}
+.toc-tip{background:var(--soft);border-radius:8px;padding:8px 16px;margin:18px 0;font-size:13.5px;color:#33534b}
+.glossary td:first-child{white-space:nowrap}
+/* ---- 原理详解专用 ---- */
+.principle{border-top:6px double var(--accent);margin-top:64px;padding-top:8px}
+.step{display:flex;gap:14px;margin:10px 0}
+.step .sn{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:16px}
+.step .sb{flex:1;background:#fbfdfa;border:1px solid var(--line);border-radius:10px;padding:10px 16px}
+.step .sb b.t{color:#123f3a}
+details.refs{margin-top:26px;font-size:13.5px}
+details.refs summary{cursor:pointer;color:var(--accent);font-weight:700}
+@media print{body{background:#fff}#tocbar{display:none}.page{box-shadow:none;margin:0;padding:0;max-width:none}h2{break-after:avoid}table{font-size:10pt}}
+</style>
+</head>
+<body>
+<!-- ========== 固定侧边目录（两级；sub 为子级；scrollspy 自动高亮） ========== -->
+<aside id="tocbar">
+<div class="brand">⟦SHORT-NAME⟧<small>⟦领域标签 · 中文精读⟧</small></div>
+<nav>
+<a href="#abs">摘要</a>
+<a href="#s1">1 引言</a>
+<a href="#s2">2 相关工作</a>
+<a href="#s3">3 预备知识</a>
+<a href="#s4">4 方法</a>
+<a href="#s5">5 实验</a>
+<a href="#s6">6 结论</a>
+<a href="#sa">附录</a>
+<a href="#s7">7 原理详解（增补）</a>
+<a href="#s7-1" class="sub">7.1 ⟦前置概念⟧</a>
+<a href="#s7-2" class="sub">7.2 ⟦核心机制⟧</a>
+<a href="#s7-3" class="sub">7.6 ⟦走例（图解）⟧</a>
+</nav>
+<div class="tf">arXiv ⟦编号⟧<br>⟦作者⟧<br>全部图已内嵌 · 第 7 章为增补</div>
+</aside>
+
+<div class="page">
+<header class="hero">
+<div class="kicker">论文中译 · arXiv ⟦编号版本⟧</div>
+<h1>⟦论文标题中文⟧</h1>
+<div class="meta">
+原文：⟦作者（单位）⟧ · <em>⟦英文原题⟧</em> · ⟦年月⟧<br>
+<a href="⟦原文 URL⟧">arXiv 原文</a> · 本页为中文翻译版：数值、公式与结论均依原文；论文原图已全部内嵌（SVG 命名空间隔离 / 位图 base64），第 7 章"原理详解"另配 ⟦N⟧ 张中文图解（译者增补）
+</div>
+</header>
+
+<div class="toc-tip">📑 左侧目录随滚动固定显示（窄屏折叠为顶部横条）；论文 ⟦N⟧ 张原图已内嵌，第 7 章"原理详解"另配 ⟦M⟧ 张中文图解。</div>
+
+<!-- 术语对照表：6–8 行核心术语 -->
+<table class="glossary">
+<caption><b>术语对照</b>（正文首次出现时保留英文）</caption>
+<tr><td>⟦英文术语⟧</td><td>⟦中文译名与一句定义⟧</td></tr>
+</table>
+
+<h2 id="abs">摘要</h2>
+<p>⟦……意译全文，关键数字加粗……⟧</p>
+
+<!-- 正文各章：h2 id="sN"，小节 h3 id="sN-M"（侧边目录引用到的都要有 id） -->
+<h2 id="s4">4 方法</h2>
+<p>⟦……⟧</p>
+
+<!-- 原文图：SVG 内联（记得按图加 id 前缀防 font_0_* 冲突）或位图 base64 -->
+<figure>
+⟦内联 SVG（style="width:100%;height:auto;display:block"，外层套边框圆角可用 figure CSS）⟧
+<figcaption><b>图 ⟦N⟧（原文）</b> ⟦图注中文翻译⟧（另见 <a href="#s7-2">7.2 节中文图解</a>）</figcaption>
+</figure>
+
+<!-- 公式块 -->
+<div class="formula">⟦公式，用 &lt;sub&gt;/&lt;sup&gt; 排版⟧ <span class="no">⟦(N)⟧</span></div>
+
+<!-- 数据表：抓到数据的完整渲染并逐格核对；没抓到的按正文数字整理并注明"原文表 N" -->
+<table>
+<caption><b>表 ⟦N⟧</b>：⟦表题中译⟧</caption>
+<tr><th>⟦……⟧</th></tr>
+</table>
+
+<!-- 笔记/提示框 -->
+<div class="note">⟦易错点、口径说明……⟧</div>
+
+<h2 id="s6">6 结论</h2>
+<p>⟦……⟧</p>
+
+<details class="refs"><summary>参考文献（⟦N⟧ 条，点击展开）</summary>
+<ul style="font-size:12.5px;line-height:1.8"><li>⟦保留英文原题……⟧</li></ul>
+</details>
+
+<!-- ========== 原理详解（增补）：开头必须放免责提示框 ========== -->
+<h2 id="s7" class="principle">7 原理详解：⟦论文方法⟧到底在做什么（增补章节，非原文）</h2>
+<div class="note">本节为译者增补，用直白方式把第 ⟦X、Y⟧ 节的机制重新讲一遍，配合具体数字走一个完整例子。若与正文表述有出入，以正文为准。</div>
+
+<h3 id="s7-1">7.1 ⟦前置概念：类比开场⟧</h3>
+<p>⟦……推论/关键性质用 blockquote 钉住……⟧</p>
+<!-- 自绘图解 A：结构/机制示意（SVG id 用独立前缀，如 dg-a） -->
+
+<h3 id="s7-2">7.2 ⟦核心机制拆解⟧</h3>
+<!-- 自绘图解 B：数据流/输入输出示意 -->
+
+<h3 id="s7-3">7.3 ⟦流程：分步走⟧</h3>
+<div class="stepflow">
+<div class="step"><div class="sn">1</div><div class="sb"><b class="t">⟦步骤名⟧</b> ⟦说明⟧</div></div>
+<div class="step"><div class="sn">2</div><div class="sb"><b class="t">⟦步骤名⟧</b> ⟦说明⟧</div></div>
+</div>
+
+<h3 id="s7-4">7.4 算一笔账：为什么快/为什么有效</h3>
+<!-- 成本对照表 + 时间线双泳道图（朴素 vs 本文） -->
+
+<h3 id="s7-6">7.6 走一个具体例子（示意）</h3>
+<p>⟦用论文真实参数推演一个完整周期；标注"示意，以原文 X 节为准"⟧</p>
+
+<h3 id="s7-7">7.7 超参直觉速查（对应消融）</h3>
+<table>
+<tr><th>问题</th><th>答案</th><th>依据</th></tr>
+<tr><td>⟦……⟧</td><td>⟦……⟧</td><td class="n">⟦§N.N⟧</td></tr>
+</table>
+
+<h3 id="s7-8">7.8 一句话总结</h3>
+<blockquote><p>⟦……一句可复述的本质概括……⟧</p></blockquote>
+
+<p style="margin-top:40px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px">
+中文翻译版 · ⟦日期⟧ · 原文 ⟦arXiv 编号⟧（⟦作者⟧）· 翻译为辅助阅读的意译，术语与数值均对照原文核对；第 7 章"原理详解"与图解 ⟦A/B/C⟧ 为译者增补内容，不属于原论文。论文原图以矢量/内嵌形式收录于本文件，版权归原作者。
+</p>
+</div>
+
+<script>
+(() => {
+  const links=[...document.querySelectorAll('#tocbar nav a')];
+  const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+  const targets=[...document.querySelectorAll('h2[id],h3[id]')].filter(h=>map.has(h.id));
+  function spy(){
+    let cur=null;
+    for(const h of targets){ if(h.getBoundingClientRect().top<140)cur=h.id; }
+    links.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+cur));
+  }
+  document.addEventListener('scroll',spy,{passive:true});spy();
+})();
+</script>
+</body>
+</html>
