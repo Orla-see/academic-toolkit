@@ -47,6 +47,27 @@ class Integration(unittest.TestCase):
         again = self.invoke('render', result['deck'], self.out/'two')
         self.assertEqual(Path(result['html']).read_bytes(), Path(again['html']).read_bytes())
 
+    def test_image_provenance_and_repeated_topic(self):
+        req = json.loads(EXAMPLE.read_text(encoding='utf8'))
+        (self.out / 'figure.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg"/>')
+        slide = dict(title='BS32 sampling', conclusion='summary', panes=[
+            dict(title='A', blocks=[dict(image='figure.svg', alt='measured data')]),
+            dict(title='B', blocks=['observations'])])
+        req['deck'].update(slides=[slide]*4, density='dense', labels=[])
+        path = self.out / 'example.json'
+        path.write_text(json.dumps(req), encoding='utf8')
+        warnings = self.invoke('validate', path)['warnings']
+        self.assertTrue(any('BS32' in w for w in warnings))
+        self.assertTrue(any('4/4' in w for w in warnings))
+        self.assertTrue(any('01-1-1' in w for w in warnings))
+        slide['panes'][0]['blocks'][0].update(origin='report', citation='Example, figure 2')
+        path.write_text(json.dumps(req), encoding='utf8')
+        result = self.invoke('render', path, self.out/'audit')
+        audit = json.loads((self.out/'audit/diagram-audit.json').read_text(encoding='utf8'))
+        self.assertEqual(len(audit['images']), 4)
+        self.assertEqual(audit['images'][0]['citation'], 'Example, figure 2')
+        self.assertIn('class="dense"', Path(result['html']).read_text(encoding='utf8'))
+
     def test_invalid_mixed_chart(self):
         request = json.loads(EXAMPLE.read_text(encoding='utf8'))
         request['deck']['slides'][0]['panes'][1]['blocks'][0]['data']['series'][0]['values'].pop()

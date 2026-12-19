@@ -4,6 +4,7 @@ from functools import lru_cache
 import copy
 import hashlib
 import importlib.util
+import re
 import sys
 from xml.etree import ElementTree
 
@@ -61,6 +62,55 @@ def layout_plan(deck):
     return pages
 
 
+def evidence_review(deck):
+    """Editorial prompts only. Counting exhibits cannot establish visual quality."""
+    images, warnings, groups, ribbons, body, thin = [], [], {}, [], [], []
+    for n, page in enumerate(deck['slides'], 1):
+        if page.get('layout') == 'cover':
+            continue
+        body.append(n)
+        if page.get('conclusion') or ('conclusion' not in page and
+                page.get('layout') in ('brief', 'wide') and page.get('lead')):
+            ribbons.append(n)
+        exhibits = 0
+        for j, pane in enumerate(page.get('panes', []), 1):
+            for k, block in enumerate(pane['blocks'], 1):
+                if not isinstance(block, dict):
+                    continue
+                if set(block).intersection(('image','diagram','math','table')) or block.get('type') in ('diagram','chart'):
+                    exhibits += 1
+                if 'image' in block:
+                    images.append(dict(figure=f'{n:02d}-{j}-{k}', page=n,
+                        file=Path(block['image']).name, origin=block.get('origin') or 'unknown',
+                        citation=block.get('citation') or '', alt=block.get('alt',''),
+                        check='manual', visual_review_required=True))
+        if exhibits < 2:
+            thin.append(n)
+        key = page.get('evidence_group')
+        if key:
+            groups.setdefault(str(key), []).append(n)
+        else:
+            match = re.search(r'\bBS\s*\d+\b', page['title'], re.I)
+            if match:
+                groups.setdefault(match[0].upper().replace(' ',''), []).append(n)
+    if len(body) >= 4 and len(ribbons) >= .8 * len(body):
+        warnings.append(f'{len(ribbons)}/{len(body)} 页有分析结论栏。删去复述标题或流程的栏。')
+    if len(body) > 6 and deck.get('density') != 'brief':
+        warnings.append('若为单主题短汇报，先尝试归并为 3–5 页，保留用户指定的范围与篇幅。')
+    for group, nums in groups.items():
+        if len(nums) >= 2:
+            warnings.append(f'{group} 出现在第 {nums} 页。核对数据口径与问题，可合并时集中对照。')
+    if thin and deck.get('density') == 'dense':
+        warnings.append(f'第 {thin} 页少于两组图表或公式。检查是否适合合页，勿为凑数配图。')
+    missing = [x['figure'] for x in images if x['origin']=='unknown' or not x['citation']]
+    if missing:
+        warnings.append('图片缺少来源类别或出处，请核对原图与自绘图：' + ', '.join(missing))
+    if len(images) >= 3 and not any(x['origin'] in ('paper','report','user') for x in images):
+        warnings.append('未登记论文、报告或用户原图。核对是否遗漏可复用的原始证据。')
+    return dict(images=images, conclusion_pages=ribbons, evidence_groups=groups,
+                warnings=warnings, visual_review_required=True)
+
+
 def source_files(deck, root, output):
     """Make local image references in the saved model independently replayable."""
     from diagrams import BUILD
@@ -110,7 +160,7 @@ def source_files(deck, root, output):
                     api.render_style_deck.drawio(graph, folder / (name+'.drawio'))
                 audit.append(dict(figure=name, **report))
     api.save(output / 'deck-model.json', model)
-    api.save(output / 'diagram-audit.json', dict(diagrams=audit, visual_review_required=True))
+    api.save(output / 'diagram-audit.json', dict(diagrams=audit, **evidence_review(model)))
 
 
 def mixed_run(operation, request, path, output):
@@ -123,6 +173,7 @@ def mixed_run(operation, request, path, output):
         context = request if 'deck' in request else dict(request, deck=deck)
         planning = api.plan(context)
         planning['mixed_layouts'] = pages
+        planning['editorial_review'] = evidence_review(deck)
         if operation == 'plan':
             return planning
     html = document(deck, root)
@@ -131,7 +182,7 @@ def mixed_run(operation, request, path, output):
             for b in pane['blocks']:
                 if isinstance(b, dict) and b.get('type') == 'diagram' and deck.get('diagram_contract') == 1:
                     core_visual(b, True)
-    check = dict(ok=True, errors=[], warnings=[], visual_review_required=True)
+    check = dict(ok=True, errors=[], warnings=evidence_review(deck)['warnings'], visual_review_required=True)
     if operation == 'validate':
         return check
     if not output:

@@ -153,6 +153,8 @@ def document(spec,root):
     parts={'TITLE':escape(spec['title']),'PAGES':'\n'.join(result),'BUTTONS':buttons,
            'STYLE':(ASSETS/'style.css').read_text(encoding='utf8')}
     html=re.sub(r'@@([A-Z]+)@@',lambda m:parts[m[1]],(ASSETS/'viewer.html').read_text(encoding='utf8'))
+    if spec.get('density') == 'dense':
+        html = html.replace('<body>', '<body class="dense">', 1)
     return html
 
 def render(path,out):

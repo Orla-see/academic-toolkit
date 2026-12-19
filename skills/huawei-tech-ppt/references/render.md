@@ -67,6 +67,21 @@ node scripts/check.cjs report.html previews
 - {"steps":["**第一项。** 说明","**第二项。** 说明"]} 自动编号。
 - 其他单字段对象为 sub 小节、math 单行公式、caption 居中图注、note 灰色口径说明、finding 红色结论、point 居中加粗。math 使用 Unicode 字符，不解析 LaTeX。
 
+## 原图截取和审计
+
+先读原文图注和实验设置，在 72 dpi 的整页预览上选矩形。使用 Poppler 的 pdftoppm 渲染原始区域，原件保持不变。以下坐标仅示范命令，按实际页面调整。
+
+```sh
+pdftoppm -f 5 -l 5 -singlefile -r 72 -png paper.pdf page5
+python scripts/paper_figure.py paper.pdf 5 img/fig1.png --box 70 84 520 345 --dpi 288
+```
+
+页号从 1 起，矩形依次为左、上、右、下，单位为显示页左上角起算的 PDF 点。可用 `--renderer` 指定 pdftoppm 路径。预览每张成果，确保图例、轴名、色阶和单位完整，去除邻段正文。无 Poppler 时用可用的 PDF 渲染器等比导出同一区域。无法读取原文时说明来源缺口。
+
+图片块示例 `{"image":"img/fig1.png","alt":"请求随并发变化的验证预算","origin":"paper","citation":"作者，论文标题，图号，页码，版本"}`。origin 可用 paper、report、user、data（数据绘制）、redraw（有据重绘）。在 citation 记录出处或数据范围，另在页脚 source 写明可见引用。简化重绘写出省略项。手写 SVG 也需登记。对于同组证据给页面填相同的 `evidence_group`，例如同一平台、批量、版本的同一次采集。
+
+详版设置 `deck.density="dense"`，简版仍可用 brief 或 wide。plan 的 editorial_review 和 render 的 diagram-audit.json 会把插入图列在 images，把生成图留在 diagrams。validate 返回合页、来源、密度及结论栏提醒。审计不判断引文真实性、图意和读图效果。涉及多版本时，确认原图仅支持其对应的结论。
+
 ## 复核
 
 先查标题、对比口径和数值，再看图表。若图过小，优先拆出次图或改用 wide。长表先改列宽、删重复单位或按语义拆页。检测到越界时按返回的页码与标签定位，禁止用裁切掩盖溢出。保持图片四边、图例和来源完整，避免标题尾字孤行。
