@@ -49,7 +49,8 @@ def core_visual(block, strict=False):
 
 
 def mixed(deck):
-    return any('panes' in p or p.get('layout') == 'cover' for p in deck.get('slides', []))
+    return any('panes' in p or ('evidence' in p and 'question' in p and 'panels' not in p and 'topics' not in p)
+               or p.get('layout') == 'cover' for p in deck.get('slides', []))
 
 
 def layout_plan(deck):
@@ -62,13 +63,42 @@ def layout_plan(deck):
     return pages
 
 
-def evidence_review(deck):
+def looks_like_flow(block, root):
+    """Flag repeated box/arrow drawings for review. Never execute or fetch SVG content."""
+    if block.get('visual_kind') == 'flow':
+        return True
+    if block.get('type') == 'diagram':
+        kinds = [e.get('type') for e in block['data'].get('elements', []) if isinstance(e, dict)]
+        return kinds.count('rect') >= 4 and kinds.count('arrow') >= 3
+    if root is None or not str(block.get('image','')).lower().endswith('.svg'):
+        return False
+    base = Path(root).resolve()
+    try:
+        path = (base / block['image']).resolve()
+        if not path.is_relative_to(base) or path.stat().st_size > 4_000_000:
+            return False
+        raw = path.read_bytes()
+        if b'<!DOCTYPE' in raw or b'<!ENTITY' in raw:
+            return False
+        nodes = list(ElementTree.fromstring(raw).iter())
+    except (OSError, ElementTree.ParseError, ValueError):
+        return False
+    boxes = sum(el.tag.split('}')[-1] == 'rect' for el in nodes)
+    arrows = sum(bool(el.get('marker-end') or 'marker-end:' in el.get('style','')) for el in nodes)
+    return boxes >= 4 and arrows >= 3
+
+
+def evidence_review(deck, root=None):
     """Editorial prompts only. Counting exhibits cannot establish visual quality."""
     images, warnings, groups, ribbons, body, thin = [], [], {}, [], [], []
+    flows, examples, reused_layouts = {}, [], []
+    technical = deck.get('density') == 'dense' and deck.get('audience') != 'intro'
     for n, page in enumerate(deck['slides'], 1):
         if page.get('layout') == 'cover':
             continue
         body.append(n)
+        if page.get('layout') == 'mechanism' and not page.get('auto_planned'):
+            reused_layouts.append(n)
         if page.get('conclusion') or ('conclusion' not in page and
                 page.get('layout') in ('brief', 'wide') and page.get('lead')):
             ribbons.append(n)
@@ -77,7 +107,17 @@ def evidence_review(deck):
             for k, block in enumerate(pane['blocks'], 1):
                 if not isinstance(block, dict):
                     continue
-                if set(block).intersection(('image','diagram','math','table')) or block.get('type') in ('diagram','chart'):
+                fig_id = f'{n:02d}-{j}-{k}'
+                if looks_like_flow(block, root):
+                    flows.setdefault(n, []).append(fig_id)
+                if technical and n == body[0] and 'image' in block:
+                    role = block.get('role')
+                    example = role == 'example' or (not role and re.search(
+                        r'示例|举例|例子|算例|类比|toy example', str(block.get('alt','')), re.I))
+                    height = int(block.get('height') or 0)
+                    if example and (not height or height > 180):
+                        examples.append(fig_id)
+                if set(block).intersection(('image','diagram','science','math','table')) or block.get('type') in ('diagram','chart'):
                     exhibits += 1
                 if 'image' in block:
                     images.append(dict(figure=f'{n:02d}-{j}-{k}', page=n,
@@ -93,6 +133,17 @@ def evidence_review(deck):
             match = re.search(r'\bBS\s*\d+\b', page['title'], re.I)
             if match:
                 groups.setdefault(match[0].upper().replace(' ',''), []).append(n)
+    if examples:
+        warnings.append('首页示例图未限高或高度较大：' + ', '.join(examples) +
+                        '。检查是否占用主证据位置，优先展示基线、改动和验证依据。')
+    if technical and flows:
+        paired = [n for n, ids in flows.items() if len(ids) >= 2]
+        adjacent = [n for n in flows if n-1 in flows or n+1 in flows]
+        if paired or adjacent:
+            nums = sorted(set(paired + adjacent))
+            warnings.append(f'第 {nums} 页同页或相邻页重复框图。核对是否需要拓扑，考虑用时间轴、内存布局、差异公式或实测对照。')
+    if technical and len(body) >= 4 and len(reused_layouts) >= .8 * len(body):
+        warnings.append(f'第 {reused_layouts} 页显式指定 mechanism，自动选版未生效。请检查各页证据是否适合相同版式。')
     if len(body) >= 4 and len(ribbons) >= .8 * len(body):
         warnings.append(f'{len(ribbons)}/{len(body)} 页有分析结论栏。删去复述标题或流程的栏。')
     if len(body) > 6 and deck.get('density') != 'brief':
@@ -108,6 +159,7 @@ def evidence_review(deck):
     if len(images) >= 3 and not any(x['origin'] in ('paper','report','user') for x in images):
         warnings.append('未登记论文、报告或用户原图。核对是否遗漏可复用的原始证据。')
     return dict(images=images, conclusion_pages=ribbons, evidence_groups=groups,
+                possible_flow_figures=flows, opening_examples=examples,
                 warnings=warnings, visual_review_required=True)
 
 
@@ -139,7 +191,13 @@ def source_files(deck, root, output):
                 if 'image' in b:
                     asset(b, 'image')
                     continue
-                if 'diagram' in b:
+                if 'science' in b:
+                    from science import svg as statistical_svg
+                    spec = b['science']
+                    svg, graph = statistical_svg(spec), None
+                    api.save(folder / (name+'.json'),spec)
+                    report = dict(kind=spec['kind'],check='statistical-input',ok=True)
+                elif 'diagram' in b:
                     spec = b['diagram']
                     plot = BUILD[spec['kind']](spec)
                     svg = plot.svg(spec['alt'])
@@ -160,7 +218,7 @@ def source_files(deck, root, output):
                     api.render_style_deck.drawio(graph, folder / (name+'.drawio'))
                 audit.append(dict(figure=name, **report))
     api.save(output / 'deck-model.json', model)
-    api.save(output / 'diagram-audit.json', dict(diagrams=audit, **evidence_review(model)))
+    api.save(output / 'diagram-audit.json', dict(diagrams=audit, **evidence_review(model, output)))
 
 
 def mixed_run(operation, request, path, output):
@@ -168,12 +226,30 @@ def mixed_run(operation, request, path, output):
     api = core()
     deck = request.get('deck', request)
     root = path.resolve().parent
-    pages = layout_plan(deck)
+    story = None
+    if any('evidence' in p for p in deck['slides']):
+        from story import outline, materialize
+        story = outline(deck)
+        if operation != 'plan':
+            deck = materialize(deck, story)
+    if operation != 'plan':
+        from story import bind_group_styles
+        deck = bind_group_styles(deck)
+    pages = layout_plan(deck) if operation != 'plan' or not story else None
     if operation != 'validate':
         context = request if 'deck' in request else dict(request, deck=deck)
         planning = api.plan(context)
+        if story:
+            planning['story'] = story
+            if pages is None:
+                planned = {p['page']:p['layout'] for p in story['pages']}
+                from render import choose_layout
+                pages = [dict(page=i,layout=planned[i] if i in planned else choose_layout(p))
+                         for i,p in enumerate(deck['slides'],1)]
         planning['mixed_layouts'] = pages
-        planning['editorial_review'] = evidence_review(deck)
+        if story and operation == 'plan':
+            return planning
+        planning['editorial_review'] = evidence_review(deck, root)
         if operation == 'plan':
             return planning
     html = document(deck, root)
@@ -182,7 +258,9 @@ def mixed_run(operation, request, path, output):
             for b in pane['blocks']:
                 if isinstance(b, dict) and b.get('type') == 'diagram' and deck.get('diagram_contract') == 1:
                     core_visual(b, True)
-    check = dict(ok=True, errors=[], warnings=evidence_review(deck)['warnings'], visual_review_required=True)
+    check = dict(ok=True, errors=[], warnings=evidence_review(deck, root)['warnings'], visual_review_required=True)
+    if story:
+        check['warnings'].extend(story['warnings'])
     if operation == 'validate':
         return check
     if not output:

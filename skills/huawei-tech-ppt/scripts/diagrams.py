@@ -174,7 +174,8 @@ def memory(d):
             f.t(564,y-81,r['transfer'],20,True,red if r.get('watch') else gray,408)
     return f
 
-BUILD={'stack':stack,'windows':windows,'route':route,'memory':memory}
+from paper_plots import builders
+BUILD={'stack':stack,'windows':windows,'route':route,'memory':memory,**builders(Plot)}
 def diagram(spec):
     if not spec.get('alt'):raise ValueError('diagram needs alt')
     return BUILD[spec['kind']](spec).svg(spec['alt'])

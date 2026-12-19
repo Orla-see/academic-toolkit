@@ -5,7 +5,7 @@ import re, base64, argparse, json
 from diagrams import diagram
 
 ASSETS = Path(__file__).resolve().parents[1] / 'assets'
-layouts = {'mechanism':2, 'compare':4, 'benchmark':2, 'brief':2, 'wide':1, 'cover':0}
+layouts = {'mechanism':2, 'compare':4, 'pair':2, 'benchmark':2, 'brief':2, 'wide':1, 'cover':0, 'research':4}
 def inline(t):
     t = escape(str(t))
     for token,tag in [('**','b'),('[[','em'),('~~','strong')]:
@@ -52,12 +52,17 @@ def image(root, filename, alt):
 def block(root,b):
     if isinstance(b,str):
         return '<p>'+inline(b)+'</p>'
-    if 'image' in b or 'diagram' in b or b.get('type') in ('chart','diagram'):
+    if 'image' in b or 'diagram' in b or 'science' in b or b.get('type') in ('chart','diagram'):
         h = int(b.get('height',0))
         if not 0 <= h <= 820:
             raise ValueError('image height in px')
         size = f'flex:0 0 {h}px;' if h else ''
-        if b.get('type') in ('chart','diagram'):
+        if 'science' in b:
+            from science import svg
+            spec=b['science']
+            data=base64.b64encode(svg(spec).encode('utf8')).decode('ascii')
+            visual=f'<img alt="{escape(spec["alt"])}" src="data:image/svg+xml;base64,{data}">'
+        elif b.get('type') in ('chart','diagram'):
             from fusion import core_visual
             svg, _ = core_visual(b)
             data=base64.b64encode(svg.encode('utf8')).decode('ascii')
@@ -97,7 +102,7 @@ def choose_layout(page):
     if any(t.get('numeric') for t in tables) and (
         len(tables)>1 or re.search(r'性能|成本|时延|吞吐|对标|实测|外推|仿真|评测|延迟|加速比',headings)):
         return 'benchmark'
-    if any(b.get('type')=='chart' for b in blocks): return 'benchmark'
+    if any(b.get('type')=='chart' or 'science' in b for b in blocks): return 'benchmark'
     if any('math' in b or 'diagram' in b or b.get('type')=='diagram' for b in blocks) or sum('image' in b for b in blocks)>1 or any(
         len(p['blocks'])>=6 for p in panes):
         return 'mechanism'
@@ -140,6 +145,11 @@ def slide(root,page,num,total,logo):
     return out + '<span>'+inline(page.get('source',''))+'</span>'+logo+'</footer></article>'
 
 def document(spec,root):
+    if any('evidence' in s for s in spec['slides']):
+        from story import outline, materialize
+        spec=materialize(spec,outline(spec))
+    from story import bind_group_styles
+    spec=bind_group_styles(spec)
     slides=spec['slides']
     if not slides: raise ValueError("empty deck")
     logo = image(root,spec['logo'],'HUAWEI') if spec.get('logo') else ''

@@ -11,6 +11,8 @@ node scripts/check.cjs report.html previews
 
 ## 文件结构
 
+新报告按[内容提纲](story.md)生成。下例及其按栏数判断的规则用于已有 panes 底稿和低层排版。使用 evidence 时先按证据分类，不会依据图表块数倒推类别。
+
 可直接运行下例。仅演示任务分工，不含真实测量值。
 
 ```json
@@ -81,6 +83,12 @@ python scripts/paper_figure.py paper.pdf 5 img/fig1.png --box 70 84 520 345 --dp
 图片块示例 `{"image":"img/fig1.png","alt":"请求随并发变化的验证预算","origin":"paper","citation":"作者，论文标题，图号，页码，版本"}`。origin 可用 paper、report、user、data（数据绘制）、redraw（有据重绘）。在 citation 记录出处或数据范围，另在页脚 source 写明可见引用。简化重绘写出省略项。手写 SVG 也需登记。对于同组证据给页面填相同的 `evidence_group`，例如同一平台、批量、版本的同一次采集。
 
 详版设置 `deck.density="dense"`，简版仍可用 brief 或 wide。plan 的 editorial_review 和 render 的 diagram-audit.json 会把插入图列在 images，把生成图留在 diagrams。validate 返回合页、来源、密度及结论栏提醒。审计不判断引文真实性、图意和读图效果。涉及多版本时，确认原图仅支持其对应的结论。
+
+## 首页与重复图形
+
+技术详版可给图片标注 `role` 为 example（辅助示例）或 evidence（主证据），用 `visual_kind="flow"` 标识流程图，尤其是无法解析的位图。仅在教学场景用 `deck.audience="intro"`。版式由内容选取时省略 layout。高度未指定的图会平分栏内剩余空间，辅助示例优先缩成一句，保留小图时显式限定高度。
+
+详版审查会在首个正文页检查未限高或超过 180 像素的辅助示例，识别范围包括明确声明的图片与部分含示例字样的图注。possible_flow_figures 根据显式标注或常见矩形加箭头特征提示疑似重复图形，不能识别所有位图、路径和自定义图。检查页面实际尺寸、原图适配性、图与正文是否重复，再决定保留或改图。验证结果的 ok 只反映结构能否通过校验。
 
 ## 复核
 
