@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="492" viewBox="0 0 920 492" role="img" aria-labelledby="title desc">
+<title id="title">自绘示意 C · 共用一套 K 和 V，两个头会得到相同结果吗？</title>
+<desc id="desc">八个查询头按相邻的两个为一组。前两个头分别按八二和三七加权，得到十二和十七。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Source Han Sans SC, Arial, sans-serif">
+<rect x="0" y="0" width="920" height="492" rx="18" fill="#f6f9f7" stroke="none" stroke-width="1.5"/>
+<rect x="26" y="22" width="127" height="44" rx="10" fill="#09675a" stroke="none" stroke-width="1.5"/>
+<text x="89.5" y="51.7" font-size="22" fill="#fff" font-weight="650" text-anchor="middle">示意 C</text>
+<text x="174" y="54" font-size="29" fill="#142f36" font-weight="700" text-anchor="start">共用一套 K 和 V，两个头会得到相同结果吗？</text>
+<rect x="33" y="93" width="89" height="43" rx="10" fill="#e6effa" stroke="none" stroke-width="1.5"/>
+<text x="77.5" y="122.2" font-size="22" fill="#2d578b" font-weight="650" text-anchor="middle">Q0</text>
+<path d="M77 137 v10 Q77 158 89 158 H128" stroke="#09675a" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="135" y="93" width="89" height="43" rx="10" fill="#e6effa" stroke="none" stroke-width="1.5"/>
+<text x="179.5" y="122.2" font-size="22" fill="#2d578b" font-weight="650" text-anchor="middle">Q1</text>
+<path d="M179 137 v10 Q179 158 167 158 H128" stroke="#09675a" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M128 158 L128 177" stroke="#09675a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M133.31186197920883 168.52744888986584 L128 177 L122.68813802079117 168.52744888986584" stroke="#09675a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="39" y="183" width="178" height="49" rx="10" fill="#09675a" stroke="none" stroke-width="1.5"/>
+<text x="128" y="215.2" font-size="22" fill="#fff" font-weight="650" text-anchor="middle">第 0 组 KV</text>
+<rect x="249" y="93" width="89" height="43" rx="10" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="293.5" y="122.2" font-size="22" fill="#45636a" font-weight="650" text-anchor="middle">Q2</text>
+<path d="M293 137 v10 Q293 158 305 158 H344" stroke="#45636a" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="351" y="93" width="89" height="43" rx="10" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="395.5" y="122.2" font-size="22" fill="#45636a" font-weight="650" text-anchor="middle">Q3</text>
+<path d="M395 137 v10 Q395 158 383 158 H344" stroke="#45636a" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M344 158 L344 177" stroke="#45636a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M349.31186197920886 168.52744888986584 L344 177 L338.68813802079114 168.52744888986584" stroke="#45636a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="255" y="183" width="178" height="49" rx="10" fill="#e5eeec" stroke="none" stroke-width="1.5"/>
+<text x="344" y="215.2" font-size="22" fill="#45636a" font-weight="650" text-anchor="middle">第 1 组 KV</text>
+<rect x="465" y="93" width="89" height="43" rx="10" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="509.5" y="122.2" font-size="22" fill="#45636a" font-weight="650" text-anchor="middle">Q4</text>
+<path d="M509 137 v10 Q509 158 521 158 H560" stroke="#45636a" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="567" y="93" width="89" height="43" rx="10" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="611.5" y="122.2" font-size="22" fill="#45636a" font-weight="650" text-anchor="middle">Q5</text>
+<path d="M611 137 v10 Q611 158 599 158 H560" stroke="#45636a" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M560 158 L560 177" stroke="#45636a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M565.3118619792089 168.52744888986584 L560 177 L554.6881380207911 168.52744888986584" stroke="#45636a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="471" y="183" width="178" height="49" rx="10" fill="#e5eeec" stroke="none" stroke-width="1.5"/>
+<text x="560" y="215.2" font-size="22" fill="#45636a" font-weight="650" text-anchor="middle">第 2 组 KV</text>
+<rect x="681" y="93" width="89" height="43" rx="10" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="725.5" y="122.2" font-size="22" fill="#45636a" font-weight="650" text-anchor="middle">Q6</text>
+<path d="M725 137 v10 Q725 158 737 158 H776" stroke="#45636a" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="783" y="93" width="89" height="43" rx="10" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="827.5" y="122.2" font-size="22" fill="#45636a" font-weight="650" text-anchor="middle">Q7</text>
+<path d="M827 137 v10 Q827 158 815 158 H776" stroke="#45636a" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M776 158 L776 177" stroke="#45636a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M781.3118619792089 168.52744888986584 L776 177 L770.6881380207911 168.52744888986584" stroke="#45636a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="687" y="183" width="178" height="49" rx="10" fill="#e5eeec" stroke="none" stroke-width="1.5"/>
+<text x="776" y="215.2" font-size="22" fill="#45636a" font-weight="650" text-anchor="middle">第 3 组 KV</text>
+<path d="M128 233 V258" stroke="#09675a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="26" y="257" width="868" height="209" rx="14" fill="#fff" stroke="#a2cdbd" stroke-width="1.5"/>
+<text x="49" y="299" font-size="24" fill="#09675a" font-weight="700" text-anchor="start">放大第 0 组</text>
+<text x="274" y="299" font-size="21" fill="#45636a" font-weight="500" text-anchor="start">只看两个历史位置，假设它们的 V 分别是 10 和 20</text>
+<rect x="47" y="323" width="76" height="47" rx="10" fill="#e6effa" stroke="none" stroke-width="1.5"/>
+<text x="85" y="354.2" font-size="22" fill="#2d578b" font-weight="650" text-anchor="middle">Q0</text>
+<rect x="146" y="326" width="254" height="41" rx="5" fill="#fce9d6" stroke="none" stroke-width="1.5"/>
+<rect x="146" y="326" width="203.2" height="41" rx="5" fill="#09675a" stroke="none" stroke-width="1.5"/>
+<text x="247.6" y="354" font-size="19" fill="#fff" font-weight="650" text-anchor="middle">80%</text>
+<text x="374.6" y="354" font-size="18" fill="#a0471d" font-weight="650" text-anchor="middle">20%</text>
+<text x="447" y="355" font-size="23" fill="#142f36" font-weight="600" text-anchor="start">0.8 × 10 + 0.2 × 20</text>
+<path d="M713 345 L753 345" stroke="#45636a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M744.5274488898658 339.68813802079114 L753 345 L744.5274488898658 350.31186197920886" stroke="#45636a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="773" y="323" width="92" height="47" rx="10" fill="#def3ea" stroke="none" stroke-width="1.5"/>
+<text x="819" y="355.6" font-size="26" fill="#09675a" font-weight="650" text-anchor="middle">12</text>
+<rect x="47" y="391" width="76" height="47" rx="10" fill="#e6effa" stroke="none" stroke-width="1.5"/>
+<text x="85" y="422.2" font-size="22" fill="#2d578b" font-weight="650" text-anchor="middle">Q1</text>
+<rect x="146" y="394" width="254" height="41" rx="5" fill="#fce9d6" stroke="none" stroke-width="1.5"/>
+<rect x="146" y="394" width="76.2" height="41" rx="5" fill="#09675a" stroke="none" stroke-width="1.5"/>
+<text x="184.1" y="422" font-size="19" fill="#fff" font-weight="650" text-anchor="middle">30%</text>
+<text x="311.1" y="422" font-size="18" fill="#a0471d" font-weight="650" text-anchor="middle">70%</text>
+<text x="447" y="423" font-size="23" fill="#142f36" font-weight="600" text-anchor="start">0.3 × 10 + 0.7 × 20</text>
+<path d="M713 413 L753 413" stroke="#45636a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M744.5274488898658 407.68813802079114 L753 413 L744.5274488898658 418.31186197920886" stroke="#45636a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="773" y="391" width="92" height="47" rx="10" fill="#def3ea" stroke="none" stroke-width="1.5"/>
+<text x="819" y="423.6" font-size="26" fill="#09675a" font-weight="650" text-anchor="middle">17</text>
+</g>
+</svg>

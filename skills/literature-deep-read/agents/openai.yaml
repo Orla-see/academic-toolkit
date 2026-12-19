@@ -1,4 +1,4 @@
 interface:
   display_name: "论文精读"
-  short_description: "逐项拆解技术、逐图讲清结论，核查推理优化、投机解码与昇腾开源实现"
-  default_prompt: "用 $literature-deep-read 精读这篇论文，讲清背景、各项技术怎样实现和每张图支持什么，再查投机解码、vLLM Ascend 与 SGLang 的可用实现。"
+  short_description: "用中文示意图讲懂背景与技术实现，逐图读论文，追踪投机解码和昇腾源码"
+  default_prompt: "用 $literature-deep-read 精读这篇论文，先画示意图讲清背景和具体实现，再逐图分析原文，核查投机解码、vLLM Ascend 与 SGLang 的实现。"

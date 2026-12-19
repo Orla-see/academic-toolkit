@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" role="img" aria-labelledby="title desc">
+<title id="title">自绘示意 F · 生成一步，缓存里多了什么？</title>
+<desc id="desc">四组缓存各保留之前的 1024 个位置，各增加一个新位置，八个查询头仍给出八份结果。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Source Han Sans SC, Arial, sans-serif">
+<rect x="0" y="0" width="920" height="440" rx="18" fill="#f6f9f7" stroke="none" stroke-width="1.5"/>
+<rect x="26" y="22" width="127" height="44" rx="10" fill="#09675a" stroke="none" stroke-width="1.5"/>
+<text x="89.5" y="51.7" font-size="22" fill="#fff" font-weight="650" text-anchor="middle">示意 F</text>
+<text x="174" y="54" font-size="29" fill="#142f36" font-weight="700" text-anchor="start">生成一步，缓存里多了什么？</text>
+<text x="165" y="112" font-size="22" fill="#45636a" font-weight="650" text-anchor="start">已缓存的位置</text>
+<text x="578" y="112" font-size="22" fill="#09675a" font-weight="650" text-anchor="middle">新位置</text>
+<text x="794" y="112" font-size="22" fill="#2d578b" font-weight="650" text-anchor="middle">查询头</text>
+<text x="35" y="164" font-size="21" fill="#142f36" font-weight="600" text-anchor="start">组 0</text>
+<rect x="124" y="135" width="61" height="42" rx="10" fill="#e1eae9" stroke="none" stroke-width="1.5"/>
+<text x="154.5" y="162.3" font-size="18" fill="#45636a" font-weight="650" text-anchor="middle">1</text>
+<rect x="190" y="135" width="61" height="42" rx="10" fill="#e1eae9" stroke="none" stroke-width="1.5"/>
+<text x="220.5" y="162.3" font-size="18" fill="#45636a" font-weight="650" text-anchor="middle">2</text>
+<rect x="256" y="135" width="61" height="42" rx="10" fill="#e1eae9" stroke="none" stroke-width="1.5"/>
+<text x="286.5" y="162.3" font-size="18" fill="#45636a" font-weight="650" text-anchor="middle">3</text>
+<rect x="322" y="135" width="61" height="42" rx="10" fill="#e1eae9" stroke="none" stroke-width="1.5"/>
+<text x="352.5" y="162.3" font-size="18" fill="#45636a" font-weight="650" text-anchor="middle">…</text>
+<rect x="388" y="135" width="61" height="42" rx="10" fill="#e1eae9" stroke="none" stroke-width="1.5"/>
+<text x="418.5" y="162.3" font-size="18" fill="#45636a" font-weight="650" text-anchor="middle">1023</text>
+<rect x="454" y="135" width="61" height="42" rx="10" fill="#e1eae9" stroke="none" stroke-width="1.5"/>
+<text x="484.5" y="162.3" font-size="18" fill="#45636a" font-weight="650" text-anchor="middle">1024</text>
+<rect x="536" y="135" width="86" height="42" rx="10" fill="#09675a" stroke="none" stroke-width="1.5"/>
+<text x="579" y="163.35" font-size="21" fill="#fff" font-weight="650" text-anchor="middle">1025</text>
+<path d="M705 156 L638 156" stroke="#2d578b" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M646.4725511101342 161.31186197920883 L638 156 L646.4725511101342 150.68813802079117" stroke="#2d578b" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="719" y="135" width="70" height="42" rx="10" fill="#e6effa" stroke="none" stroke-width="1.5"/>
+<text x="754" y="163" font-size="20" fill="#2d578b" font-weight="650" text-anchor="middle">Q0</text>
+<rect x="798" y="135" width="70" height="42" rx="10" fill="#e6effa" stroke="none" stroke-width="1.5"/>
+<text x="833" y="163" font-size="20" fill="#2d578b" font-weight="650" text-anchor="middle">Q1</text>
+<text x="35" y="220" font-size="21" fill="#142f36" font-weight="600" text-anchor="start">组 1</text>
+<rect x="124" y="191" width="61" height="42" rx="10" fill="#e1eae9" stroke="none" stroke-width="1.5"/>
+<text x="154.5" y="218.3" font-size="18" fill="#45636a" font-weight="650" text-anchor="middle">1</text>
+<rect x="190" y="191" width="61" height="42" rx="10" fill="#e1eae9" stroke="none" stroke-width="1.5"/>
+<text x="220.5" y="218.3" font-size="18" fill="#45636a" font-weight="650" text-anchor="middle">2</text>
+<rect x="256" y="191" width="61" height="42" rx="10" fill="#e1eae9" stroke="none" stroke-width="1.5"/>
+<text x="286.5" y="218.3" font-size="18" fill="#45636a" font-weight="650" text-anchor="middle">3</text>
+<rect x="322" y="191" width="61" height="42" rx="10" fill="#e1eae9" stroke="none" stroke-width="1.5"/>
+<text x="352.5" y="218.3" font-size="18" fill="#45636a" font-weight="650" text-anchor="middle">…</text>
+<rect x="388" y="191" width="61" height="42" rx="10" fill="#e1eae9" stroke="none" stroke-width="1.5"/>
+<text x="418.5" y="218.3" font-size="18" fill="#45636a" font-weight="650" text-anchor="middle">1023</text>
+<rect x="454" y="191" width="61" height="42" rx="10" fill="#e1eae9" stroke="none" stroke-width="1.5"/>
+<text x="484.5" y="218.3" font-size="18" fill="#45636a" font-weight="650" text-anchor="middle">1024</text>
+<rect x="536" y="191" width="86" height="42" rx="10" fill="#09675a" stroke="none" stroke-width="1.5"/>
+<text x="579" y="219.35" font-size="21" fill="#fff" font-weight="650" text-anchor="middle">1025</text>
+<path d="M705 212 L638 212" stroke="#2d578b" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M646.4725511101342 217.31186197920883 L638 212 L646.4725511101342 206.68813802079117" stroke="#2d578b" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="719" y="191" width="70" height="42" rx="10" fill="#e6effa" stroke="none" stroke-width="1.5"/>
+<text x="754" y="219" font-size="20" fill="#2d578b" font-weight="650" text-anchor="middle">Q2</text>
+<rect x="798" y="191" width="70" height="42" rx="10" fill="#e6effa" stroke="none" stroke-width="1.5"/>
+<text x="833" y="219" font-size="20" fill="#2d578b" font-weight="650" text-anchor="middle">Q3</text>
+<text x="35" y="276" font-size="21" fill="#142f36" font-weight="600" text-anchor="start">组 2</text>
+<rect x="124" y="247" width="61" height="42" rx="10" fill="#e1eae9" stroke="none" stroke-width="1.5"/>
+<text x="154.5" y="274.3" font-size="18" fill="#45636a" font-weight="650" text-anchor="middle">1</text>
+<rect x="190" y="247" width="61" height="42" rx="10" fill="#e1eae9" stroke="none" stroke-width="1.5"/>
+<text x="220.5" y="274.3" font-size="18" fill="#45636a" font-weight="650" text-anchor="middle">2</text>
+<rect x="256" y="247" width="61" height="42" rx="10" fill="#e1eae9" stroke="none" stroke-width="1.5"/>
+<text x="286.5" y="274.3" font-size="18" fill="#45636a" font-weight="650" text-anchor="middle">3</text>
+<rect x="322" y="247" width="61" height="42" rx="10" fill="#e1eae9" stroke="none" stroke-width="1.5"/>
+<text x="352.5" y="274.3" font-size="18" fill="#45636a" font-weight="650" text-anchor="middle">…</text>
+<rect x="388" y="247" width="61" height="42" rx="10" fill="#e1eae9" stroke="none" stroke-width="1.5"/>
+<text x="418.5" y="274.3" font-size="18" fill="#45636a" font-weight="650" text-anchor="middle">1023</text>
+<rect x="454" y="247" width="61" height="42" rx="10" fill="#e1eae9" stroke="none" stroke-width="1.5"/>
+<text x="484.5" y="274.3" font-size="18" fill="#45636a" font-weight="650" text-anchor="middle">1024</text>
+<rect x="536" y="247" width="86" height="42" rx="10" fill="#09675a" stroke="none" stroke-width="1.5"/>
+<text x="579" y="275.35" font-size="21" fill="#fff" font-weight="650" text-anchor="middle">1025</text>
+<path d="M705 268 L638 268" stroke="#2d578b" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M646.4725511101342 273.31186197920886 L638 268 L646.4725511101342 262.68813802079114" stroke="#2d578b" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="719" y="247" width="70" height="42" rx="10" fill="#e6effa" stroke="none" stroke-width="1.5"/>
+<text x="754" y="275" font-size="20" fill="#2d578b" font-weight="650" text-anchor="middle">Q4</text>
+<rect x="798" y="247" width="70" height="42" rx="10" fill="#e6effa" stroke="none" stroke-width="1.5"/>
+<text x="833" y="275" font-size="20" fill="#2d578b" font-weight="650" text-anchor="middle">Q5</text>
+<text x="35" y="332" font-size="21" fill="#142f36" font-weight="600" text-anchor="start">组 3</text>
+<rect x="124" y="303" width="61" height="42" rx="10" fill="#e1eae9" stroke="none" stroke-width="1.5"/>
+<text x="154.5" y="330.3" font-size="18" fill="#45636a" font-weight="650" text-anchor="middle">1</text>
+<rect x="190" y="303" width="61" height="42" rx="10" fill="#e1eae9" stroke="none" stroke-width="1.5"/>
+<text x="220.5" y="330.3" font-size="18" fill="#45636a" font-weight="650" text-anchor="middle">2</text>
+<rect x="256" y="303" width="61" height="42" rx="10" fill="#e1eae9" stroke="none" stroke-width="1.5"/>
+<text x="286.5" y="330.3" font-size="18" fill="#45636a" font-weight="650" text-anchor="middle">3</text>
+<rect x="322" y="303" width="61" height="42" rx="10" fill="#e1eae9" stroke="none" stroke-width="1.5"/>
+<text x="352.5" y="330.3" font-size="18" fill="#45636a" font-weight="650" text-anchor="middle">…</text>
+<rect x="388" y="303" width="61" height="42" rx="10" fill="#e1eae9" stroke="none" stroke-width="1.5"/>
+<text x="418.5" y="330.3" font-size="18" fill="#45636a" font-weight="650" text-anchor="middle">1023</text>
+<rect x="454" y="303" width="61" height="42" rx="10" fill="#e1eae9" stroke="none" stroke-width="1.5"/>
+<text x="484.5" y="330.3" font-size="18" fill="#45636a" font-weight="650" text-anchor="middle">1024</text>
+<rect x="536" y="303" width="86" height="42" rx="10" fill="#09675a" stroke="none" stroke-width="1.5"/>
+<text x="579" y="331.35" font-size="21" fill="#fff" font-weight="650" text-anchor="middle">1025</text>
+<path d="M705 324 L638 324" stroke="#2d578b" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M646.4725511101342 329.31186197920886 L638 324 L646.4725511101342 318.68813802079114" stroke="#2d578b" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="719" y="303" width="70" height="42" rx="10" fill="#e6effa" stroke="none" stroke-width="1.5"/>
+<text x="754" y="331" font-size="20" fill="#2d578b" font-weight="650" text-anchor="middle">Q6</text>
+<rect x="798" y="303" width="70" height="42" rx="10" fill="#e6effa" stroke="none" stroke-width="1.5"/>
+<text x="833" y="331" font-size="20" fill="#2d578b" font-weight="650" text-anchor="middle">Q7</text>
+<path d="M26 371 H894" stroke="#cbdcd7" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="460" y="411" font-size="23" fill="#142f36" font-weight="650" text-anchor="middle">4 组各追加 1 对 K/V，8 个查询头分别读取所在组的历史。</text>
+</g>
+</svg>

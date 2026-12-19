@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="399" viewBox="0 0 920 399" role="img" aria-labelledby="title desc">
+<title id="title">自绘示意 D · 合并权重时，哪些数放在一起算？</title>
+<desc id="desc">只看两个头的一个权重位置。把键投影的两个数求均值，值投影也单独求均值。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Source Han Sans SC, Arial, sans-serif">
+<rect x="0" y="0" width="920" height="399" rx="18" fill="#f6f9f7" stroke="none" stroke-width="1.5"/>
+<rect x="26" y="22" width="127" height="44" rx="10" fill="#09675a" stroke="none" stroke-width="1.5"/>
+<text x="89.5" y="51.7" font-size="22" fill="#fff" font-weight="650" text-anchor="middle">示意 D</text>
+<text x="174" y="54" font-size="29" fill="#142f36" font-weight="700" text-anchor="start">合并权重时，哪些数放在一起算？</text>
+<text x="133" y="115" font-size="22" fill="#45636a" font-weight="600" text-anchor="middle">原头 0</text>
+<text x="259" y="115" font-size="22" fill="#45636a" font-weight="600" text-anchor="middle">原头 1</text>
+<text x="518" y="115" font-size="22" fill="#45636a" font-weight="600" text-anchor="middle">按相同位置取平均</text>
+<text x="791" y="115" font-size="22" fill="#45636a" font-weight="600" text-anchor="middle">新的一组</text>
+<text x="47" y="184" font-size="25" fill="#09675a" font-weight="700" text-anchor="middle">Wk</text>
+<rect x="85" y="138" width="97" height="72" rx="10" fill="#def3ea" stroke="none" stroke-width="1.5"/>
+<text x="133.5" y="184.5" font-size="30" fill="#09675a" font-weight="650" text-anchor="middle">2</text>
+<rect x="210" y="138" width="97" height="72" rx="10" fill="#def3ea" stroke="none" stroke-width="1.5"/>
+<text x="258.5" y="184.5" font-size="30" fill="#09675a" font-weight="650" text-anchor="middle">6</text>
+<path d="M321 174 L362 174" stroke="#45636a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M353.52744888986587 168.68813802079117 L362 174 L353.52744888986587 179.31186197920883" stroke="#45636a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="379" y="138" width="265" height="72" rx="10" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="511.5" y="183.1" font-size="26" fill="#142f36" font-weight="650" text-anchor="middle">(2 + 6) ÷ 2</text>
+<path d="M657 174 L699 174" stroke="#45636a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M690.5274488898658 168.68813802079117 L699 174 L690.5274488898658 179.31186197920883" stroke="#45636a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="717" y="138" width="150" height="72" rx="10" fill="#09675a" stroke="none" stroke-width="1.5"/>
+<text x="792" y="182.4" font-size="24" fill="#fff" font-weight="650" text-anchor="middle">K 权重 4</text>
+<text x="47" y="275" font-size="25" fill="#2d578b" font-weight="700" text-anchor="middle">Wv</text>
+<rect x="85" y="229" width="97" height="72" rx="10" fill="#e6effa" stroke="none" stroke-width="1.5"/>
+<text x="133.5" y="275.5" font-size="30" fill="#2d578b" font-weight="650" text-anchor="middle">8</text>
+<rect x="210" y="229" width="97" height="72" rx="10" fill="#e6effa" stroke="none" stroke-width="1.5"/>
+<text x="258.5" y="275.5" font-size="30" fill="#2d578b" font-weight="650" text-anchor="middle">10</text>
+<path d="M321 265 L362 265" stroke="#45636a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M353.52744888986587 259.68813802079114 L362 265 L353.52744888986587 270.31186197920886" stroke="#45636a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="379" y="229" width="265" height="72" rx="10" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="511.5" y="274.1" font-size="26" fill="#142f36" font-weight="650" text-anchor="middle">(8 + 10) ÷ 2</text>
+<path d="M657 265 L699 265" stroke="#45636a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M690.5274488898658 259.68813802079114 L699 265 L690.5274488898658 270.31186197920886" stroke="#45636a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="717" y="229" width="150" height="72" rx="10" fill="#2d578b" stroke="none" stroke-width="1.5"/>
+<text x="792" y="273.4" font-size="24" fill="#fff" font-weight="650" text-anchor="middle">V 权重 9</text>
+<text x="460" y="356" font-size="22" fill="#45636a" font-weight="600" text-anchor="middle">转换模型时做一次。每一行单独计算，其他位置也照此处理。</text>
+</g>
+</svg>

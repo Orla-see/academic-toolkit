@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="447" viewBox="0 0 920 447" role="img" aria-labelledby="title desc">
+<title id="title">自绘示意 A · 生成答案前，模型怎样回看前文？</title>
+<desc id="desc">用找伞的例子说明查询、键和值。键帮助匹配，值提供内容。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Source Han Sans SC, Arial, sans-serif">
+<rect x="0" y="0" width="920" height="447" rx="18" fill="#f6f9f7" stroke="none" stroke-width="1.5"/>
+<rect x="26" y="22" width="127" height="44" rx="10" fill="#09675a" stroke="none" stroke-width="1.5"/>
+<text x="89.5" y="51.7" font-size="22" fill="#fff" font-weight="650" text-anchor="middle">示意 A</text>
+<text x="174" y="54" font-size="29" fill="#142f36" font-weight="700" text-anchor="start">生成答案前，模型怎样回看前文？</text>
+<text x="36" y="115" font-size="23" fill="#45636a" font-weight="600" text-anchor="start">前文</text>
+<rect x="115" y="80" width="82" height="51" rx="10" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="156" y="113.9" font-size="24" fill="#142f36" font-weight="650" text-anchor="middle">小雨</text>
+<rect x="210" y="80" width="82" height="51" rx="10" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="251" y="113.9" font-size="24" fill="#142f36" font-weight="650" text-anchor="middle">把</text>
+<rect x="305" y="80" width="82" height="51" rx="10" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="346" y="113.9" font-size="24" fill="#142f36" font-weight="650" text-anchor="middle">伞</text>
+<rect x="400" y="80" width="82" height="51" rx="10" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="441" y="113.9" font-size="24" fill="#142f36" font-weight="650" text-anchor="middle">放进</text>
+<rect x="495" y="80" width="82" height="51" rx="10" fill="#fce9d6" stroke="none" stroke-width="1.5"/>
+<text x="536" y="113.9" font-size="24" fill="#a0471d" font-weight="650" text-anchor="middle">书包</text>
+<rect x="590" y="80" width="82" height="51" rx="10" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="631" y="113.9" font-size="24" fill="#142f36" font-weight="650" text-anchor="middle">。</text>
+<path d="M694 105 L735 105" stroke="#45636a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M726.5274488898658 99.68813802079117 L735 105 L726.5274488898658 110.31186197920883" stroke="#45636a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="751" y="80" width="141" height="51" rx="10" fill="#e6effa" stroke="none" stroke-width="1.5"/>
+<text x="821.5" y="112.85" font-size="21" fill="#2d578b" font-weight="650" text-anchor="middle">回答问题</text>
+<rect x="27" y="158" width="239" height="198" rx="12" fill="#e6effa" stroke="none" stroke-width="1.5"/>
+<text x="146" y="201" font-size="27" fill="#2d578b" font-weight="700" text-anchor="middle">Q  查询</text>
+<text x="146" y="251" font-size="23" fill="#2d578b" font-weight="600" text-anchor="middle">要找什么？</text>
+<text x="146" y="310" font-size="24" fill="#142f36" font-weight="700" text-anchor="middle">伞放在哪儿？</text>
+<path d="M275 258 L313 258" stroke="#45636a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M304.52744888986587 252.68813802079117 L313 258 L304.52744888986587 263.31186197920886" stroke="#45636a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="325" y="158" width="267" height="198" rx="13" fill="#fff" stroke="#cbdcd7" stroke-width="1.5"/>
+<text x="458" y="201" font-size="27" fill="#09675a" font-weight="700" text-anchor="middle">K  键</text>
+<text x="458" y="251" font-size="22" fill="#45636a" font-weight="500" text-anchor="middle">与各处线索匹配</text>
+<rect x="344" y="279" width="62" height="46" rx="10" fill="#f6f9f7" stroke="none" stroke-width="1.5"/>
+<text x="375" y="309.35" font-size="21" fill="#45636a" font-weight="650" text-anchor="middle">人</text>
+<rect x="411" y="279" width="72" height="46" rx="10" fill="#f6f9f7" stroke="none" stroke-width="1.5"/>
+<text x="447" y="309" font-size="20" fill="#45636a" font-weight="650" text-anchor="middle">物品</text>
+<rect x="488" y="279" width="85" height="46" rx="10" fill="#fce9d6" stroke="none" stroke-width="1.5"/>
+<text x="530.5" y="309.35" font-size="21" fill="#a0471d" font-weight="650" text-anchor="middle">地点</text>
+<path d="M602 258 L640 258" stroke="#45636a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M631.5274488898658 252.68813802079117 L640 258 L631.5274488898658 263.31186197920886" stroke="#45636a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="652" y="158" width="241" height="198" rx="12" fill="#def3ea" stroke="none" stroke-width="1.5"/>
+<text x="772" y="201" font-size="27" fill="#09675a" font-weight="700" text-anchor="middle">V  值</text>
+<text x="772" y="251" font-size="22" fill="#09675a" font-weight="500" text-anchor="middle">按匹配程度取信息</text>
+<text x="772" y="310" font-size="23" fill="#142f36" font-weight="700" text-anchor="middle">更关注「书包」</text>
+<text x="460" y="411" font-size="22" fill="#45636a" font-weight="500" text-anchor="middle">每生成一步都要查历史。缓存保留了 K 和 V，下一步仍要读取它们。</text>
+</g>
+</svg>

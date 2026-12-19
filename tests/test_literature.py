@@ -42,12 +42,12 @@ class Reading(unittest.TestCase):
         self.check("--pages", "7", "--figures", "6")
         self.assertIn("占位符", self.run_script("validate_output.py", SKILL / "assets", code=1))
 
-    def test_bad_targets_even_when_other_references_work(self):
-        self.change("01-card.md", "03-evidence.md#e03", "03-evidence.md#e04")
-        self.change("02-notes.md", "[E01](03-evidence.md#e01)", "[E99](03-evidence.md#e99)")
-        error = self.check(code=1)
-        self.assertIn("01-card.md:", error)
-        self.assertIn("E99", error)
+    def test_only_two_markdown_deliverables(self):
+        for folder in (self.folder, SKILL / "assets"):
+            self.assertEqual({file.name for file in folder.glob("*.md")},
+                             {"01-card.md", "02-notes.md"})
+        self.change("01-card.md", "(02-notes.md)", "(missing.md)")
+        self.assertIn("missing.md", self.check(code=1))
 
     def test_missing_file_and_empty_section(self):
         self.change("01-card.md", "## 最值得验证的方向", "## 其他")
@@ -55,25 +55,27 @@ class Reading(unittest.TestCase):
         (self.folder / "01-card.md").unlink()
         self.assertIn("01-card.md", self.check(code=1))
 
-    def test_duplicate_or_unused_evidence(self):
-        file = self.folder / "03-evidence.md"
-        last = file.read_text(encoding="utf-8").split("### E10")[-1]
-        with file.open("a", encoding="utf-8") as handle:
-            handle.write("\n### E10" + last + "\n### E11" + last)
+    def test_background_and_methods_need_separate_guides(self):
+        notes = self.folder / "02-notes.md"
+        original = notes.read_text(encoding="utf-8")
+        for title, following in (("背景、问题与方法", "关键技术与具体实现"),
+                                 ("关键技术与具体实现", "逐图解读与结论")):
+            start = original.index("## " + title)
+            end = original.index("## " + following, start)
+            body = original[start:end].replace("![示意", "![插图")
+            notes.write_text(original[:start] + body + original[end:], encoding="utf-8")
+            self.assertIn(title, self.check(code=1))
+
+    def test_missing_or_malformed_guide(self):
+        self.change("02-notes.md", "figures/guide-b.svg", "figures/missing.svg")
+        (self.folder / "figures/guide-d.svg").write_text("<svg>", encoding="utf-8")
         error = self.check(code=1)
-        self.assertIn("重复编号 E10", error)
-        self.assertIn("E11 未", error)
+        self.assertIn("missing.svg", error)
+        self.assertIn("guide-d.svg", error)
 
-    def test_page_bounds_and_bare_url(self):
-        self.assertIn("E10", self.check("--pages", "6", code=1))
-        file = self.folder / "03-evidence.md"
-        first = next(line for line in file.read_text(encoding="utf-8").splitlines()
-                     if line.startswith("- 定位"))
-        self.change(file.name, first, "- 定位：https://example.org/article.pdf#page=1")
-        self.assertIn("E01 定位", self.check(code=1))
-
-    def test_misleading_pdf_link(self):
-        self.change("03-evidence.md", "#page=3)", "#page=2)")
+    def test_page_bounds_and_misleading_link(self):
+        self.assertIn("页码越界", self.check("--pages", "6", code=1))
+        self.change("01-card.md", "[表 1]", "[PDF p.2]")
         self.assertIn("显示页码", self.check("--pages", "7", code=1))
 
     def test_link_to_translator_addition(self):
@@ -87,11 +89,14 @@ class Reading(unittest.TestCase):
         self.change(file.name, ".html#s7", ".html#s8")
         self.assertIn("正文锚点无效", self.check("--translation", path, code=1))
 
-    def test_missing_figure_and_manifest_coverage(self):
-        self.change("02-notes.md", "### 图 2 ·", "### 另一张图 ·")
-        self.assertIn("缺少图 2", self.check(code=1))
-        self.change("03-evidence.md", "1, 2, 3", "1, 3")
-        self.assertIn("图号清单缺少 2", self.check("--figures", "6", code=1))
+    def test_guides_do_not_count_towards_original_figures(self):
+        result = self.check("--figures", "6")
+        self.assertIn("示意图 6 张", result)
+        self.assertIn("原图解读 6 节", result)
+        self.change("02-notes.md", "### 图 2 ·", "### 图 1 ·")
+        error = self.check("--figures", "6", code=1)
+        self.assertIn("缺少图 2", error)
+        self.assertIn("原图 1 重复", error)
 
     def test_support_and_missing_image(self):
         self.change("02-notes.md", "**支撑**", "**图注**")
@@ -118,36 +123,17 @@ class Reading(unittest.TestCase):
         self.change(name, "可以直接使用。", "未核查（用户要求离线）")
         self.check()
 
-    def test_scopes(self):
-        for filename in ("01-card.md", "02-notes.md"):
-            (self.folder / filename).write_text(
-                "# 示例\n\n" + "\n\n".join(
-                    (f"{line}\n\n不适用（课堂排队案例，不涉及推理）" if line == "## 推理优化与开源实现"
-                     else f"{line}\n\n仅译文，原文未核。合并后的均值下降。[E01](03-evidence.md#e01)")
-                    for line in (SKILL / "assets" / filename).read_text(encoding="utf-8").splitlines()
-                    if line.startswith("## ")
-                ), encoding="utf-8")
-        (self.folder / "03-evidence.md").write_text("""# 短文
-
-- 底本：课堂样例 v2
-- 范围：仅译文
-- 覆盖说明：只读到译文表格
-- 图号清单：未获取（课堂节选只有表格）
-
-## 逐条证据
-
-### E01
-
-- 来源：译文
-- 定位：译文 #result · 表 1
-- 证据：在一次回放中，平均耗时从 10 ms 变为 8 ms，P99 从 18 ms 变为 25 ms。
-- 边界：不能据均值断言尾延迟也得到改善。
-""", encoding="utf-8")
-        self.check()
-        self.change("03-evidence.md", "译文 #result", "PDF p.1")
-        self.assertIn("译文请用", self.check(code=1))
-        self.change("03-evidence.md", "来源：译文", "来源：原文")
-        self.assertIn("冲突", self.check(code=1))
+    def test_translation_only_without_original_figures(self):
+        notes = self.folder / "02-notes.md"
+        original = notes.read_text(encoding="utf-8")
+        start = original.index("## 逐图解读与结论")
+        end = original.index("## 推理优化与开源实现", start)
+        notes.write_text("# 仅译文\n" + original[:start] +
+                         "## 逐图解读与结论\n\n未获取原图，只有译文表格。\n\n" +
+                         original[end:], encoding="utf-8")
+        self.assertIn("仅译文", self.check(code=1))
+        self.change("01-card.md", "# GQA", "# 仅译文 GQA")
+        self.check("--figures", "0")
 
     def test_translator_template(self):
         html = TEMPLATE.read_text(encoding="utf-8")

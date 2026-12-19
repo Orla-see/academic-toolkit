@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="405" viewBox="0 0 920 405" role="img" aria-labelledby="title desc">
+<title id="title">自绘示意 E · 合并以后，为什么还要再训练一段？</title>
+<desc id="desc">保留已有权重，转换 K 和 V，再继续训练。按原训练步数的百分之五追加训练。</desc>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Source Han Sans SC, Arial, sans-serif">
+<rect x="0" y="0" width="920" height="405" rx="18" fill="#f6f9f7" stroke="none" stroke-width="1.5"/>
+<rect x="26" y="22" width="127" height="44" rx="10" fill="#09675a" stroke="none" stroke-width="1.5"/>
+<text x="89.5" y="51.7" font-size="22" fill="#fff" font-weight="650" text-anchor="middle">示意 E</text>
+<text x="174" y="54" font-size="29" fill="#142f36" font-weight="700" text-anchor="start">合并以后，为什么还要再训练一段？</text>
+<rect x="26" y="96" width="261" height="110" rx="12" fill="#e6effa" stroke="none" stroke-width="1.5"/>
+<text x="156" y="140" font-size="26" fill="#2d578b" font-weight="700" text-anchor="middle">原模型</text>
+<text x="156" y="178" font-size="21" fill="#142f36" font-weight="500" text-anchor="middle">每头有自己的 KV</text>
+<path d="M294 151 L321 151" stroke="#45636a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M312.52744888986587 145.68813802079117 L321 151 L312.52744888986587 156.31186197920883" stroke="#45636a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="329" y="96" width="261" height="110" rx="12" fill="#fce9d6" stroke="none" stroke-width="1.5"/>
+<text x="459" y="140" font-size="26" fill="#a0471d" font-weight="700" text-anchor="middle">合并权重</text>
+<text x="459" y="178" font-size="21" fill="#142f36" font-weight="500" text-anchor="middle">组内共用一套 KV</text>
+<path d="M597 151 L624 151" stroke="#45636a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M615.5274488898658 145.68813802079117 L624 151 L615.5274488898658 156.31186197920883" stroke="#45636a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="632" y="96" width="261" height="110" rx="12" fill="#def3ea" stroke="none" stroke-width="1.5"/>
+<text x="762" y="140" font-size="26" fill="#09675a" font-weight="700" text-anchor="middle">继续预训练</text>
+<text x="762" y="178" font-size="21" fill="#142f36" font-weight="500" text-anchor="middle">让模型适应共享</text>
+<text x="35" y="261" font-size="23" fill="#2d578b" font-weight="650" text-anchor="start">原训练 100 步（已完成）</text>
+<text x="879" y="261" font-size="23" fill="#09675a" font-weight="700" text-anchor="end">再训练 5 步</text>
+<rect x="34" y="278" width="804" height="44" rx="6" fill="#e6effa" stroke="none" stroke-width="1.5"/>
+<rect x="34" y="278" width="38" height="44" rx="3" fill="#2d578b" stroke="none" stroke-width="1.5"/>
+<rect x="74.2" y="278" width="38" height="44" rx="3" fill="#2d578b" stroke="none" stroke-width="1.5"/>
+<rect x="114.4" y="278" width="38" height="44" rx="3" fill="#2d578b" stroke="none" stroke-width="1.5"/>
+<rect x="154.60000000000002" y="278" width="38" height="44" rx="3" fill="#2d578b" stroke="none" stroke-width="1.5"/>
+<rect x="194.8" y="278" width="38" height="44" rx="3" fill="#2d578b" stroke="none" stroke-width="1.5"/>
+<rect x="235" y="278" width="38" height="44" rx="3" fill="#2d578b" stroke="none" stroke-width="1.5"/>
+<rect x="275.20000000000005" y="278" width="38" height="44" rx="3" fill="#2d578b" stroke="none" stroke-width="1.5"/>
+<rect x="315.40000000000003" y="278" width="38" height="44" rx="3" fill="#2d578b" stroke="none" stroke-width="1.5"/>
+<rect x="355.6" y="278" width="38" height="44" rx="3" fill="#2d578b" stroke="none" stroke-width="1.5"/>
+<rect x="395.8" y="278" width="38" height="44" rx="3" fill="#2d578b" stroke="none" stroke-width="1.5"/>
+<rect x="436" y="278" width="38" height="44" rx="3" fill="#2d578b" stroke="none" stroke-width="1.5"/>
+<rect x="476.20000000000005" y="278" width="38" height="44" rx="3" fill="#2d578b" stroke="none" stroke-width="1.5"/>
+<rect x="516.4000000000001" y="278" width="38" height="44" rx="3" fill="#2d578b" stroke="none" stroke-width="1.5"/>
+<rect x="556.6" y="278" width="38" height="44" rx="3" fill="#2d578b" stroke="none" stroke-width="1.5"/>
+<rect x="596.8000000000001" y="278" width="38" height="44" rx="3" fill="#2d578b" stroke="none" stroke-width="1.5"/>
+<rect x="637" y="278" width="38" height="44" rx="3" fill="#2d578b" stroke="none" stroke-width="1.5"/>
+<rect x="677.2" y="278" width="38" height="44" rx="3" fill="#2d578b" stroke="none" stroke-width="1.5"/>
+<rect x="717.4000000000001" y="278" width="38" height="44" rx="3" fill="#2d578b" stroke="none" stroke-width="1.5"/>
+<rect x="757.6" y="278" width="38" height="44" rx="3" fill="#2d578b" stroke="none" stroke-width="1.5"/>
+<rect x="797.8000000000001" y="278" width="38" height="44" rx="3" fill="#2d578b" stroke="none" stroke-width="1.5"/>
+<rect x="842" y="278" width="40" height="44" rx="4" fill="#09675a" stroke="none" stroke-width="1.5"/>
+<text x="460" y="371" font-size="22" fill="#45636a" font-weight="600" text-anchor="middle">按论文 5% 的比例换算。原来的 100 步无需重跑。</text>
+</g>
+</svg>
