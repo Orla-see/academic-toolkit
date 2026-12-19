@@ -5,6 +5,7 @@
 - 底本：Ainslie 等，[GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints](https://aclanthology.org/2023.emnlp-main.298/)，EMNLP 2023 会议版，DOI 10.18653/v1/2023.emnlp-main.298。
 - 范围：全文含图表
 - 覆盖说明：核对 PDF 共 7 页，正文 §1–5、局限、图 1–6、表 1 和附录 A。以下按文件页序定位，印刷页为 4895–4901。没有复现实验。
+- 图号清单：1, 2, 3, 4, 5, 6
 
 ## 逐条证据
 

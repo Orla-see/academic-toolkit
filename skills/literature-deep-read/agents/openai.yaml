@@ -1,4 +1,4 @@
 interface:
   display_name: "论文精读"
-  short_description: "从原论文或配套中文译文追溯关键主张，生成结论卡、精读笔记和证据索引"
-  default_prompt: "用 $literature-deep-read 精读这篇论文，结合已有译文核对原文，说明核心机制、证据边界和可复用的思路。"
+  short_description: "逐项拆解技术、逐图讲清结论，核查推理优化、投机解码与昇腾开源实现"
+  default_prompt: "用 $literature-deep-read 精读这篇论文，讲清背景、各项技术怎样实现和每张图支持什么，再查投机解码、vLLM Ascend 与 SGLang 的可用实现。"

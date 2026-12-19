@@ -39,7 +39,7 @@ class Reading(unittest.TestCase):
         return self.run_script("validate_output.py", self.folder, *args, code=code)
 
     def test_example_and_templates(self):
-        self.check("--pages", "7")
+        self.check("--pages", "7", "--figures", "6")
         self.assertIn("占位符", self.run_script("validate_output.py", SKILL / "assets", code=1))
 
     def test_bad_targets_even_when_other_references_work(self):
@@ -50,8 +50,8 @@ class Reading(unittest.TestCase):
         self.assertIn("E99", error)
 
     def test_missing_file_and_empty_section(self):
-        self.change("01-card.md", "## 如何复用", "## 其他")
-        self.assertIn("如何复用", self.check(code=1))
+        self.change("01-card.md", "## 最值得验证的方向", "## 其他")
+        self.assertIn("最值得验证的方向", self.check(code=1))
         (self.folder / "01-card.md").unlink()
         self.assertIn("01-card.md", self.check(code=1))
 
@@ -87,11 +87,43 @@ class Reading(unittest.TestCase):
         self.change(file.name, ".html#s7", ".html#s8")
         self.assertIn("正文锚点无效", self.check("--translation", path, code=1))
 
+    def test_missing_figure_and_manifest_coverage(self):
+        self.change("02-notes.md", "### 图 2 ·", "### 另一张图 ·")
+        self.assertIn("缺少图 2", self.check(code=1))
+        self.change("03-evidence.md", "1, 2, 3", "1, 3")
+        self.assertIn("图号清单缺少 2", self.check("--figures", "6", code=1))
+
+    def test_support_and_missing_image(self):
+        self.change("02-notes.md", "**支撑**", "**图注**")
+        (self.folder / "figures/fig-3.png").unlink()
+        error = self.check(code=1)
+        self.assertIn("图 1 缺少「支撑」", error)
+        self.assertIn("fig-3.png", error)
+
+    def test_missing_framework_and_speculation(self):
+        self.change("02-notes.md", "### 投机解码", "### 泛泛总结")
+        self.change("02-notes.md", "### SGLang", "### 其他")
+        error = self.check(code=1)
+        self.assertIn("投机解码", error)
+        self.assertIn("SGLang", error)
+
+    def test_unverified_repository(self):
+        name = "02-notes.md"
+        file = self.folder / name
+        text = file.read_text(encoding="utf-8")
+        start = text.index("### vLLM Ascend")
+        end = text.index("### SGLang", start)
+        self.change(name, text[start:end], "### vLLM Ascend\n\n可以直接使用。\n\n")
+        self.assertIn("vLLM Ascend 请给出", self.check(code=1))
+        self.change(name, "可以直接使用。", "未核查（用户要求离线）")
+        self.check()
+
     def test_scopes(self):
         for filename in ("01-card.md", "02-notes.md"):
             (self.folder / filename).write_text(
                 "# 示例\n\n" + "\n\n".join(
-                    f"{line}\n\n仅译文，原文未核。合并后的均值下降。[E01](03-evidence.md#e01)"
+                    (f"{line}\n\n不适用（课堂排队案例，不涉及推理）" if line == "## 推理优化与开源实现"
+                     else f"{line}\n\n仅译文，原文未核。合并后的均值下降。[E01](03-evidence.md#e01)")
                     for line in (SKILL / "assets" / filename).read_text(encoding="utf-8").splitlines()
                     if line.startswith("## ")
                 ), encoding="utf-8")
@@ -100,6 +132,7 @@ class Reading(unittest.TestCase):
 - 底本：课堂样例 v2
 - 范围：仅译文
 - 覆盖说明：只读到译文表格
+- 图号清单：未获取（课堂节选只有表格）
 
 ## 逐条证据
 

@@ -5,7 +5,7 @@
 | 工具 | 用途 | 入口 |
 | --- | --- | --- |
 | [文献翻译](skills/literature-translate/) | 把论文译成可离线阅读的中文 HTML，保留原图和公式 | 在 Codex 中用 `$literature-translate`，或在 Claude Code 中说「文献翻译」并附论文链接 |
-| [论文精读](skills/literature-deep-read/) | 核查研究问题、机制和证据，生成带原文定位的三份中文笔记 | 在 Codex 中用 `$literature-deep-read` 并附论文 PDF、链接或已有译文 |
+| [论文精读](skills/literature-deep-read/) | 拆解技术实现，逐图解读，评估推理优化与投机解码的可用代码 | 在 Codex 中用 `$literature-deep-read` 并附论文 PDF、链接或已有译文 |
 | [技术汇报](skills/huawei-tech-ppt/) | 论文分析、技术评审、源码和部署洞察，自动混排技术图与表格 | 在 Codex 中用 `$huawei-tech-ppt` 并附上材料 |
 | [实验日志](https://github.com/Orla-see/lab-notes) | 按天归档 Codex 对话，搜索记录，查看关联图谱 | `tools/lab-notes/启动日志浏览器.bat` |
 | [工作便签](https://github.com/Orla-see/work-notes) | 管理今日事项、持续任务和子任务进度 | `tools/work-notes/工作便签.bat` |
@@ -27,7 +27,14 @@ git submodule update --init --recursive
 
 ## 论文精读
 
-用 [GQA 论文示例](examples/gqa/01-card.md) 试读。点击结论旁的 E 编号即可查看[证据索引](examples/gqa/03-evidence.md)，再点页码可回到原版 PDF。[完整笔记](examples/gqa/02-notes.md) 展示了如何解读机制、消融实验，以及表 1 和图 3 的单位冲突。
+从 [GQA 完整精读示例](examples/gqa/02-notes.md) 开始。默认面向推理优化研究，按四个问题组织正文。
+
+1. 论文在什么背景下解决了哪个问题，方法和效果怎样？
+2. 每个关键技术具体怎么做？用权重、张量形状、执行路径或算例解释。
+3. [每张原图](examples/gqa/02-notes.md#逐图解读与结论)传递什么信息，支持什么结论，证据边界在哪里？
+4. [推理与投机解码](examples/gqa/02-notes.md#推理优化与开源实现)能借鉴什么？核对 vLLM Ascend、SGLang 和社区代码，给出源码入口、限制和优先实验。
+
+另附[一页结论卡](examples/gqa/01-card.md)和[证据索引](examples/gqa/03-evidence.md)。从笔记中的 E 编号可回到原文页码。示例里图 1–6 与表 1 摘自 [Ainslie 等的论文](https://aclanthology.org/2023.emnlp-main.298/)，© 2023 Association for Computational Linguistics，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授权，截取自原 PDF 并转为 PNG，图表沿用原许可。
 
 在仓库根目录用 PowerShell 运行以下命令，将精读与翻译装到 Codex 的默认技能目录。已有同名目录时跳过。也可以单独将 `skills/literature-deep-read` 整个目录复制到 `~/.codex/skills/`。两个技能都不需要拉取子模块。精读辅助脚本使用 Python 3.10+ 标准库。
 
@@ -44,7 +51,7 @@ foreach ($name in 'literature-deep-read', 'literature-translate') {
 
 打开新会话，按手头材料选择用法。
 
-- **直接精读**。「用 $literature-deep-read 精读这篇 PDF，重点检查加速比怎么算、在哪些条件下成立。」
+- **直接精读**。「用 $literature-deep-read 精读这篇 PDF，逐图解释，再看哪些做法能用于昇腾上的投机解码。」
 - **复用译文**。「结合这份中文翻译 HTML 和原论文精读，沿用术语表，核对关键数字。」如果只有译文且无法获取原文，报告会标明「仅译文」，并排除译者增补。
 - **翻译并精读**。「先用 $literature-translate 翻译这篇论文，再用 $literature-deep-read 精读同一版本。」交付独立的离线 HTML 和三份互相链接的 Markdown 文件。
 

@@ -132,12 +132,71 @@ def check_translation(folder, docs, translation, errors):
         errors.append("指定了 --translation，但未找到指向译文章节的本地 HTML 链接")
 
 
-def validate(folder, pages=None, translation=None):
+def section(text, title, level=2):
+    marker = "#" * level
+    after = re.split(rf"^{marker} {re.escape(title)}[ \t]*$", text, maxsplit=1, flags=re.M)
+    if len(after) < 2:
+        return ""
+    return re.split(rf"^#{{1,{level}}} ", after[1], maxsplit=1, flags=re.M)[0].strip()
+
+
+def check_figures(folder, docs, total, errors):
+    note = section(docs[NOTES], "逐图解读与结论")
+    manifest = fields(docs[INDEX], ["图号清单"], INDEX, errors)["图号清单"]
+    no_list = re.fullmatch(r"(无图|未获取)[（(].+?[）)]", manifest)
+    expected = [] if no_list else re.split(r"[,，、\s]+", manifest.strip())
+    if not no_list and (len(set(expected)) != len(expected) or any(
+            not re.fullmatch(r"[\w.-]+", item) for item in expected)):
+        errors.append("图号清单请逐个列出不重复的编号，或写无图（原因）/ 未获取（原因）")
+    if total is not None:
+        missing = {str(i) for i in range(1, total + 1)} - set(expected)
+        if missing:
+            errors.append("正文图号清单缺少 " + ", ".join(sorted(missing, key=int)))
+    seen = set()
+    chunks = re.split(r"^### ([^\n]+)$", note, flags=re.M)
+    for title, block in zip(chunks[1::2], chunks[2::2]):
+        match = re.match(r"图\s*([\w.-]+)(?:\s|·|$)", title)
+        if not match:
+            continue
+        number = match[1]
+        if number in seen or number not in expected:
+            errors.append(f"图 {number} 重复或不在图号清单中")
+        seen.add(number)
+        for label in ("读图", "支撑", "边界"):
+            if not re.search(rf"^\*\*{label}\*\*[ \t　]*[^\s*]", block, re.M):
+                errors.append(f"图 {number} 缺少「{label}」说明")
+        if not LINK.search(block) and "未获取" not in block:
+            errors.append(f"图 {number} 缺少证据链接")
+    for number in expected:
+        if number not in seen:
+            errors.append(f"{NOTES} 缺少图 {number} 的独立解读")
+    for path in re.findall(r"!\[[^\]\n]*\]\((figures/[^)\n]+)\)", note):
+        rel = Path(unquote(path))
+        if ".." in rel.parts or not (folder / rel).is_file():
+            errors.append(f"原图路径无效：{path}")
+
+
+def check_transfer(notes, errors):
+    body = section(notes, "推理优化与开源实现")
+    if re.match(r"不适用[（(].+?[）)]", body):
+        return
+    for title in ("推理优化", "投机解码", "vLLM Ascend", "SGLang", "其他开源实现", "优先实验"):
+        part = section(body, title, level=3)
+        if not part or BLANK.fullmatch(part):
+            errors.append(f"{NOTES} 缺少「{title}」分析")
+        elif title in {"vLLM Ascend", "SGLang", "其他开源实现"}:
+            if not re.search(r"https?://|未核查|未查到|不适用|本地源码", part):
+                errors.append(f"{title} 请给出实现链接，或注明未核查、未查到或不适用的原因")
+
+
+def validate(folder, pages=None, translation=None, figures=None):
     errors = []
     docs = read_docs(folder, errors)
     if len(docs) < 3:
         return errors, 0
     ids, scope = evidence(docs[INDEX], pages, errors)
+    check_figures(folder, docs, figures, errors)
+    check_transfer(docs[NOTES], errors)
     if translation is not None:
         check_translation(folder, docs, translation, errors)
     used = set()
@@ -164,10 +223,13 @@ def main():
     cli.add_argument("folder", type=Path, help="精读目录")
     cli.add_argument("--pages", type=int, help="主 PDF 总页数，检查 PDF p.N 及 PDF pp.N–M")
     cli.add_argument("--translation", type=Path, help="核对单份配套译文的本地 HTML 路径与正文锚点")
+    cli.add_argument("--figures", type=int, help="连续编号的正文图数，另列附录等非连续图号")
     args = cli.parse_args()
+    if args.figures is not None and args.figures < 0:
+        cli.error("--figures 不能为负数")
     if args.pages is not None and args.pages < 1:
         cli.error("--pages 必须为正整数")
-    errors, count = validate(args.folder, args.pages, args.translation)
+    errors, count = validate(args.folder, args.pages, args.translation, args.figures)
     if errors:
         for error in errors:
             print(f"[错误] {error}")
