@@ -1,16 +1,17 @@
 # academic-toolkit
 
-用于论文精读、实验记录和研究任务管理的工具集。
+用于论文精读、技术汇报、实验记录和研究任务管理的工具集。
 
 | 工具 | 用途 | 入口 |
 | --- | --- | --- |
 | [文献翻译](skills/literature-translate/) | 把论文译成可离线阅读的中文 HTML，保留原图和公式 | Claude Code 中说「文献翻译」并附上论文链接 |
+| [技术汇报](skills/huawei-tech-ppt/) | 论文分析、技术评审、源码和部署洞察，自动混排技术图与表格 | 在 Codex 中用 `$huawei-tech-ppt` 并附上材料 |
 | [实验日志](https://github.com/Orla-see/lab-notes) | 按天归档 Codex 对话，搜索记录，查看关联图谱 | `tools/lab-notes/启动日志浏览器.bat` |
 | [工作便签](https://github.com/Orla-see/work-notes) | 管理今日事项、持续任务和子任务进度 | `tools/work-notes/工作便签.bat` |
 
 ## 下载全部工具
 
-两个 Windows 工具以 Git 子模块固定版本。首次下载时运行以下命令。
+两个 Windows 工具及技术汇报的原版核心以 Git 子模块固定版本。首次下载时运行以下命令。
 
 ```bash
 git clone --recurse-submodules https://github.com/Orla-see/academic-toolkit.git
@@ -22,6 +23,19 @@ git clone --recurse-submodules https://github.com/Orla-see/academic-toolkit.git
 git pull --ff-only
 git submodule update --init --recursive
 ```
+
+## 技术汇报
+
+仅安装 PPT 技能时，在本仓库根目录运行以下命令。需要 Git 和 Python 3.10+。仅下载 GitHub 源码 ZIP 不会包含子模块。
+
+```bash
+git submodule update --init tools/huawei-html-ppt
+python tools/install_ppt.py
+```
+
+默认安装到 `~/.codex/skills/huawei-tech-ppt`。已有目录会保留，可用 `--dest` 指定新的安装目录。完整安装会把固定版本的原版核心和融合扩展装入同一目录，之后可离线生成 HTML。Claude Code 用户可指定 `--dest ~/.claude/skills/huawei-tech-ppt`。
+
+例如「用 $huawei-tech-ppt 分析这篇论文，解释核心机制、推理路径和实验边界」。默认根据每页的证据选择版式和图型，无需先选风格。支持原版用途路由、项目与论文模板、模型分析、组件校验和反馈回退。混排页可同时放原版图表与新绘的层栈、窗口和缓存传输图。详见[融合工作流](skills/huawei-tech-ppt/references/workflow.md)和[合成示例](examples/ppt-mixed.json)。
 
 ### 实验日志与工作便签
 
@@ -60,4 +74,4 @@ ln -s "$(pwd)/academic-toolkit/skills/literature-translate" ~/.claude/skills/lit
 
 ## License
 
-本仓库原创内容采用 MIT 许可。两个子模块分别来自 [youngjayson261-hash/lab-notes](https://github.com/youngjayson261-hash/lab-notes) 和 [youngjayson261-hash/work-notes](https://github.com/youngjayson261-hash/work-notes)，各自的授权以原项目说明为准。
+本仓库原创内容采用 MIT 许可。实验日志与工作便签分别来自 [youngjayson261-hash/lab-notes](https://github.com/youngjayson261-hash/lab-notes) 和 [youngjayson261-hash/work-notes](https://github.com/youngjayson261-hash/work-notes)。技术汇报核心引用 [LookAround0301/huawei-html-ppt](https://github.com/LookAround0301/huawei-html-ppt)。三个子模块各自的授权以原项目说明为准，本仓库的 MIT 许可不覆盖子模块。

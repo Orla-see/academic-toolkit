@@ -2,3 +2,6 @@
 *.html.tmp
 /tmp/
 .DS_Store
+__pycache__/
+.ppt-skill/
+/skills/huawei-tech-ppt/core/

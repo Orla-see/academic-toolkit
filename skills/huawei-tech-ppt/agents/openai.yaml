@@ -1,0 +1,4 @@
+interface:
+  display_name: "华为风格技术汇报"
+  short_description: "根据内容自动混排技术汇报版式、模型机制图和系统路径图"
+  default_prompt: "用 $huawei-tech-ppt 将材料做成技术汇报，按内容自动搭配版式和技术图，按需添加分析结论栏。"

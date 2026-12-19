@@ -4,3 +4,6 @@
 [submodule "tools/work-notes"]
 	path = tools/work-notes
 	url = https://github.com/Orla-see/work-notes.git
+[submodule "tools/huawei-html-ppt"]
+	path = tools/huawei-html-ppt
+	url = https://github.com/LookAround0301/huawei-html-ppt.git

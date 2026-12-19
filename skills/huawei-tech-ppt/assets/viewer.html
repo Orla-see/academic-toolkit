@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>@@TITLE@@</title><style>@@STYLE@@</style></head>
+<body><nav><button id="prev" aria-label="上一页">‹</button>@@BUTTONS@@<span id="count"></span><button id="next" aria-label="下一页">›</button><button id="full">全屏</button><button onclick="window.print()">打印</button></nav>
+<dialog aria-label="放大原图"><img alt=""></dialog>
+<div id="deck">@@PAGES@@</div>
+<script>
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s)), pages=all('article'), dialog=$('dialog');
+let n=0;
+function fit(){
+ const y=$('nav').offsetHeight, s=Math.min(innerWidth/1600,(innerHeight-y)/900);
+ Object.assign(pages[n].style,{left:(innerWidth-1600*s)/2+'px',top:Math.floor((innerHeight+y-900*s)/2)+'px',transform:'scale('+s+')'});
+}
+function show(i){
+ n=Math.max(0,Math.min(pages.length-1,i));
+ pages.forEach((p,i)=>p.classList.toggle('active',i===n));
+ all('[data-n]').forEach((p,i)=>p.setAttribute('aria-current',String(i===n)));
+ $('#count').textContent=(n+1)+' / '+pages.length;
+ $('#prev').disabled=n===0;$('#next').disabled=n===pages.length-1;fit();
+}
+function jump(i){location.hash=String(Math.max(1,Math.min(pages.length,i+1)))}
+const update=()=>show((parseInt(location.hash.slice(1))||1)-1);
+window.onhashchange=update;window.onresize=fit;document.onfullscreenchange=fit;
+$('#prev').onclick=()=>jump(n-1);$('#next').onclick=()=>jump(n+1);
+$('#full').onclick=()=>document.documentElement.requestFullscreen();
+all('[data-n]').forEach(b=>b.onclick=()=>jump(Number(b.dataset.n)));
+all('figure img').forEach(img=>img.onclick=()=>{dialog.firstElementChild.src=img.src;dialog.firstElementChild.alt=img.alt;dialog.showModal()});
+dialog.onclick=()=>dialog.close();
+window.onkeydown=e=>{
+ if(dialog.open||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(['ArrowRight','PageDown',' '].includes(e.key))jump(n+1);
+ else if(['ArrowLeft','PageUp'].includes(e.key))jump(n-1);
+ else if(e.key==='Home')jump(0);else if(e.key==='End')jump(pages.length-1);else return;
+ e.preventDefault();
+};
+window.auditSlides=()=>{
+ const errors=[],old=n;
+ pages.forEach((page,i)=>{
+  show(i);
+  const scale=page.getBoundingClientRect().width/1600;
+  for(const el of page.querySelectorAll('section,figure,h1,h2,td,th,p,li,footer,aside,img,main,header')){
+   if(!el.getClientRects().length) continue;
+   const r=el.getBoundingClientRect(), parent=el.parentElement.getBoundingClientRect(),tol=3*scale;
+   if(r.x<parent.x-tol||r.right>parent.right+tol||r.bottom>parent.bottom+tol||(r.top<parent.top-tol&&!el.matches('h2'))||
+     (el.matches('h1,h2,p,li,figure,aside,footer')&&el.scrollWidth>el.clientWidth+2)||
+     (el.matches('img')&&!el.naturalWidth)||(el.matches('figure')&&el.clientHeight<95))
+      errors.push([i+1,el.tagName,el.textContent.slice(0,28),Math.round((r.bottom-parent.bottom)/scale)]);
+  }
+ });
+ show(old);return errors;
+};
+update();window.onload=()=>{const issues=auditSlides();if(issues.length)console.warn('版面需复核',issues)};
+</script></body></html>
