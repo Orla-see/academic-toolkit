@@ -1,0 +1,6 @@
+[submodule "tools/lab-notes"]
+	path = tools/lab-notes
+	url = https://github.com/Orla-see/lab-notes.git
+[submodule "tools/work-notes"]
+	path = tools/work-notes
+	url = https://github.com/Orla-see/work-notes.git

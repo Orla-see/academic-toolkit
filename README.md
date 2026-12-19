@@ -1,15 +1,33 @@
 # academic-toolkit
 
-学术分析工具集：围绕论文精读、翻译与洞察交付沉淀的可复用资产。持续扩充中。
+用于论文精读、实验记录和研究任务管理的工具集。
 
-## 目录结构
+| 工具 | 用途 | 入口 |
+| --- | --- | --- |
+| [文献翻译](skills/literature-translate/) | 把论文译成可离线阅读的中文 HTML，保留原图和公式 | Claude Code 中说「文献翻译」并附上论文链接 |
+| [实验日志](https://github.com/Orla-see/lab-notes) | 按天归档 Codex 对话，搜索记录，查看关联图谱 | `tools/lab-notes/启动日志浏览器.bat` |
+| [工作便签](https://github.com/Orla-see/work-notes) | 管理今日事项、持续任务和子任务进度 | `tools/work-notes/工作便签.bat` |
 
+## 下载全部工具
+
+两个 Windows 工具以 Git 子模块固定版本。首次下载时运行以下命令。
+
+```bash
+git clone --recurse-submodules https://github.com/Orla-see/academic-toolkit.git
 ```
-academic-toolkit/
-├── skills/                 # Claude Code skill（也可作普通 SOP 参考）
-│   └── literature-translate/
-└── (规划中) reports/ notes/ templates/
+
+如果已有本仓库，在仓库根目录运行以下命令。
+
+```bash
+git pull --ff-only
+git submodule update --init --recursive
 ```
+
+### 实验日志与工作便签
+
+- **实验日志**需要 Node.js 16 或更高版本。将 `tools/lab-notes/lab-log.skill.md` 复制为 `~/.codex/skills/lab-log/SKILL.md`，把其中的日志库路径替换为本机的 `tools/lab-notes` 绝对路径。在 Codex 中说「把这次实验存档」，再双击上表中的启动文件查看。原版服务默认使用端口 7788，个人使用时建议将 `app/server.js` 中的监听地址限定为 `127.0.0.1`。
+- **工作便签**使用 Windows PowerShell 和 WPF，双击上表中的启动文件即可。
+- **个人数据**保存在本地。换机前请单独备份日志目录 `tools/lab-notes/YYYY-MM-DD/` 和便签文件 `tools/work-notes/work-notes-data.json`。两者均已由各自的 Git 忽略规则排除。
 
 ## skills/literature-translate — 文献翻译
 
@@ -42,4 +60,4 @@ ln -s "$(pwd)/academic-toolkit/skills/literature-translate" ~/.claude/skills/lit
 
 ## License
 
-MIT
+本仓库原创内容采用 MIT 许可。两个子模块分别来自 [youngjayson261-hash/lab-notes](https://github.com/youngjayson261-hash/lab-notes) 和 [youngjayson261-hash/work-notes](https://github.com/youngjayson261-hash/work-notes)，各自的授权以原项目说明为准。
